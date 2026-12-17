@@ -1,4 +1,4 @@
-/* ───────── Variables : couleurs, polices, marges, courbes ───────── */
+/* ───────── Variables : couleurs, police, échelle typographique, dimensions ───────── */
 :root {
   color-scheme: dark;
   --bg: #0b0d0c;
@@ -8,9 +8,26 @@
 
   --line: rgba(242, 240, 234, 0.09);
   --card: rgba(242, 240, 234, 0.028);
-  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
-  --sans: Jost, system-ui, sans-serif;
-  --display: Italiana, serif;
-  --pad-x: clamp(20px, 5vw, 72px);
+
+  /* Une seule famille pour tout le site : celle du nom et de l'accroche de l'accueil.
+     (Le logo reste en tracés SVG ; les bulles de conversation utilisent la police système.) */
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-chat: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Hiérarchie (une seule famille, différenciée par la graisse et la taille) */
+  --fs-title: clamp(30px, 3.4vw, 46px);   /* titres de section, 800 */
+  --fs-sub: clamp(18px, 1.5vw, 22px);     /* sous-titres, titres de cartes, 700 */
+  --fs-body: clamp(15px, 1.05vw, 17px);   /* texte courant, 400 */
+  --fs-small: 14px;                       /* libellés : dates, nombre de photos, événement, 500 */
+  --fs-quote: clamp(16px, 1.3vw, 19px);   /* citations, 500 italique */
+  --fs-btn: 15px;                         /* boutons et menu, 600 */
+
+  /* Dimensions du contenu */
+  --content-max: 1120px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --pad-x: var(--gutter);
+  --section-space: clamp(72px, 10vh, 128px);
+  --head-gap: clamp(24px, 3vw, 40px);
+
   --out: cubic-bezier(0.22, 1, 0.36, 1);
 }

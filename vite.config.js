@@ -2,13 +2,13 @@ import { createHash } from 'node:crypto';
 import { defineConfig } from 'vite';
 
 /*
- * Adresse publique : https://beni1707.github.io/grace-kiwa-portfolio/
- * - sur GitHub (workflow de déploiement, variable GITHUB_ACTIONS) : base « /grace-kiwa-portfolio/ » ;
+ * Adresse publique : https://beni1707.github.io/GraceKiwa_Portfolio/
+ * - sur GitHub (workflow de déploiement, variable GITHUB_ACTIONS) : base « /GraceKiwa_Portfolio/ » ;
  * - en local : chemins relatifs (« ./ »), pour que dist/index.html s'ouvre aussi d'un double-clic.
  * Les chemins écrits dans le code et les données (albums/…, accueil/…, camera/…) sont relatifs :
  * ils fonctionnent dans les deux cas.
  */
-const REPO_BASE = '/grace-kiwa-portfolio/';
+const REPO_BASE = '/GraceKiwa_Portfolio/';
 
 /**
  * Le build doit pouvoir s'ouvrir d'un double-clic sur dist/index.html (file://),

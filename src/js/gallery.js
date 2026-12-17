@@ -86,7 +86,7 @@ function albumBody(a) {
     // photo unique : en grand, au format d'origine, avec sa légende
     const p = a.photos[0];
     return `
-      <figure class="album-single">
+      <figure class="album-single" style="--ratio:${(p.width / p.height).toFixed(3)}">
         <button type="button" class="album-photo album-single-photo is-preview" data-index="0" data-cover="${a.id}" aria-label="Agrandir : ${esc(p.alt)}"
           style="aspect-ratio:${p.width} / ${p.height};--apercu:url('${p.apercu || ''}');--couleur:${esc(p.couleur || '#151817')}">
           ${img(p, { sizes: '(min-width: 800px) 720px, 92vw', lazy: false })}

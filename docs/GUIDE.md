@@ -160,20 +160,15 @@ Chaque carte montre une **conversation recréée en HTML/CSS** (le message exact
 
 Ne publier un témoignage qu'avec l'accord du client.
 
-## Remplacer les coordonnées (`src/data/contact.json`)
+## Coordonnées (`src/data/contact.json`)
 
-| Clé | Exemple de format |
-|---|---|
-| `email` | `nom@domaine.com` |
-| `phone` | `+33612345678` (utilisé pour `tel:`) |
-| `phoneDisplay` | `06 12 34 56 78` (texte affiché) |
-| `linkedin` | URL complète du profil |
-| `instagram` | URL complète du profil |
-| `instagramHandle` | `@grace.kiwa` (texte affiché) |
+| Clé | Valeur actuelle | Rôle |
+|---|---|---|
+| `email` | `gracekiwa20@gmail.com` | carte E-mail (lien `mailto:`) |
+| `phone` | `+243828384890` | lien `tel:` (sans espaces) |
+| `phoneDisplay` | `+243 828 384 890` | numéro affiché |
 
-Une valeur vide affiche « À fournir » et le lien reste désactivé. Les liens externes s'ouvrent dans un nouvel onglet (`rel="noopener"`).
-
-Penser aussi à mettre l'URL définitive dans `index.html` (`canonical`, `og:url`, JSON-LD) et dans `public/robots.txt`.
+La section « Me contacter » affiche deux cartes (e-mail, téléphone) : toute la carte ouvre l'application, et un bouton « Copier » met la valeur dans le presse-papiers. Les mêmes coordonnées apparaissent en bas du menu mobile. Penser à mettre à jour `email` et `telephone` dans les données structurées (JSON-LD) de `index.html` si elles changent.
 
 ## Séquence de l'appareil photo (détourée)
 

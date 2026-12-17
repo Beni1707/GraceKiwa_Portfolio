@@ -1,44 +1,57 @@
-/* ───────── Section 5 : Contact ───────── */
+/* ───────── Section « Me contacter » ───────── */
+.section-intro { margin: 12px 0 0; max-width: 60ch; color: #b9bdb9; font-size: var(--fs-body); }
+
+/* Deux cartes de 360 px au plus, côte à côte (ordinateur, tablette), empilées (téléphone) */
 .contact-list {
-  display: grid; grid-template-columns: repeat(2, 1fr);
-  margin: 0; padding: 0; list-style: none;
-  border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center;
+  gap: clamp(16px, 2.4vw, 28px); margin: 0; padding: 0; list-style: none;
 }
-.contact-list li { border-bottom: 1px solid var(--line); }
-.contact-list li:nth-child(odd) { border-right: 1px solid var(--line); }
-.contact-link {
-  display: flex; align-items: center; gap: 20px;
-  padding: clamp(24px, 3vw, 38px) clamp(8px, 2vw, 28px);
-  text-decoration: none; color: var(--ink);
-  transition: background-color 0.4s;
+.contact-card {
+  position: relative;
+  display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: 'icon label copy' 'icon value value';
+  align-items: center; column-gap: 16px; row-gap: 2px;
+  padding: 22px 20px;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--card);
+  transition: border-color 0.3s, background-color 0.3s, transform 0.4s var(--out);
 }
-.contact-link:not(.is-disabled):hover { background: rgba(242, 240, 234, 0.025); }
+.contact-card:hover, .contact-card:focus-within { border-color: rgba(63, 178, 127, 0.5); background: rgba(63, 178, 127, 0.05); }
 .contact-icon {
-  flex: none; display: grid; place-items: center;
-  width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line);
-  transition: color 0.35s, border-color 0.35s;
+  grid-area: icon; display: grid; place-items: center;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(63, 178, 127, 0.14); border: 1px solid var(--em); color: var(--em);
 }
 .contact-icon svg { width: 22px; height: 22px; }
-.contact-link:not(.is-disabled):hover .contact-icon { color: var(--em); border-color: var(--em); }
-.contact-text { display: grid; gap: 2px; flex: 1; }
-.contact-label { font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--mute); }
-.contact-value { font: 300 clamp(20px, 2vw, 28px)/1.2 var(--serif); overflow-wrap: anywhere; }
-.contact-arrow { color: var(--mute); transition: transform 0.4s var(--out), color 0.4s; }
-.contact-link:not(.is-disabled):hover .contact-arrow { color: var(--em); transform: translate(3px, -3px); }
-.contact-link.is-disabled { cursor: not-allowed; }
-.contact-link.is-disabled .contact-arrow { opacity: 0.3; }
-
-@media (max-width: 767px) {
-  .contact-list { grid-template-columns: 1fr; }
-  .contact-list li:nth-child(odd) { border-right: 0; }
+.contact-label { grid-area: label; color: var(--mute); font-size: var(--fs-small); font-weight: 500; }
+/* la valeur passe au-dessus du lien : sélectionnable (un clic la sélectionne entière) */
+.contact-value {
+  grid-area: value; position: relative; z-index: 2; justify-self: start;
+  font-size: var(--fs-sub); font-weight: 700; letter-spacing: -0.01em;
+  white-space: nowrap; user-select: all; cursor: text;
 }
+/* toute la carte est cliquable : le lien la recouvre */
+.contact-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.contact-link:focus-visible { outline: 2px solid var(--em); outline-offset: 3px; }
+.contact-copy {
+  grid-area: copy; position: relative; z-index: 2;
+  min-height: 36px; padding: 6px 12px;
+  border: 1px solid rgba(242, 240, 234, 0.2); border-radius: 10px;
+  background: transparent; color: var(--ink);
+  font: 600 13px/1 var(--font); cursor: pointer;
+  transition: border-color 0.25s, background-color 0.25s, color 0.25s;
+}
+.contact-copy:hover, .contact-copy:focus-visible { border-color: var(--em); }
+.contact-copy.is-done { background: var(--em); border-color: var(--em); color: var(--bg); }
 
+@media (max-width: 599px) {
+  .contact-list { grid-template-columns: minmax(0, 420px); }
+  .contact-value { font-size: 17px; white-space: normal; overflow-wrap: anywhere; }
+}
 
 /* ───────── Appel à l'action avant le pied de page ───────── */
 main > section.cta-band {
   display: grid; justify-items: center; gap: 18px;
-  padding-top: clamp(72px, 12vh, 140px); padding-bottom: clamp(80px, 13vh, 150px);
+  padding-top: 0;
   text-align: center;
 }
-.cta-band h2 { font-size: clamp(38px, 5vw, 72px); }
+.cta-band h2 { font-size: var(--fs-title); }
 .cta-band p { margin: 0 0 10px; max-width: 46ch; color: #b9bdb9; }

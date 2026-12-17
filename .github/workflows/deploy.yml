@@ -28,7 +28,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # GITHUB_ACTIONS est défini : vite.config.js utilise la base /grace-kiwa-portfolio/
+      # GITHUB_ACTIONS est défini : vite.config.js utilise la base /GraceKiwa_Portfolio/
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

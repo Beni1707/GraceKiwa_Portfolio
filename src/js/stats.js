@@ -16,7 +16,7 @@ import { siHtml5, siCss } from 'simple-icons';
  * si Grace le souhaite (respecter leurs conditions d'usage).
  */
 const tile = (letters) =>
-  `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="12" y="15.6" text-anchor="middle" font-family="Jost, sans-serif" font-size="8.6" font-weight="400" fill="currentColor">${letters}</text></svg>`;
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="12" y="15.6" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="8" font-weight="700" fill="currentColor">${letters}</text></svg>`;
 const simple = (icon) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${icon.path}"/></svg>`;
 
 const STACK = [

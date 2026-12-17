@@ -2,7 +2,7 @@
 
 Site portfolio professionnel pour le photographe Grace Kiwa, basé à Kinshasa (RD Congo).
 
-**[Visionner le site →](https://beni1707.github.io/grace-kiwa-portfolio/)**
+**[Visionner le site →](https://beni1707.github.io/GraceKiwa_Portfolio/)**
 
 ## Stack
 

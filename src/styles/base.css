@@ -15,7 +15,7 @@ body {
     radial-gradient(ellipse 60% 26% at 50% 100%, rgba(63, 178, 127, 0.07), transparent 70%);
   background-attachment: fixed;
   color: var(--ink);
-  font: 300 16px/1.6 var(--sans);
+  font: 400 var(--fs-body)/1.65 var(--font);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -33,8 +33,10 @@ body::after {
 
 img { max-width: 100%; display: block; }
 a { color: inherit; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 300; margin: 0; line-height: 1.05; letter-spacing: 0.005em; }
-h1 em, h2 em, h3 em, p em { font-style: italic; }
+h1, h2, h3 { font-family: var(--font); font-weight: 800; margin: 0; line-height: 1.1; letter-spacing: -0.02em; }
+/* une seule graisse de titre : les mots mis en avant ne passent plus en italique */
+h1 em, h2 em, h3 em { font-style: normal; }
+p em { font-style: italic; }
 button { font: inherit; color: inherit; }
 
 :focus-visible { outline: 2px solid var(--em); outline-offset: 3px; border-radius: 4px; }
@@ -56,7 +58,7 @@ button { font: inherit; color: inherit; }
 .todo-text { color: var(--mute); font-style: italic; }
 .todo-badge, .todo {
   display: inline-block;
-  font: 400 11px/1 var(--sans);
+  font: 500 11px/1 var(--font);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--mute);

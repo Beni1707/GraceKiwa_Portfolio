@@ -1,8 +1,10 @@
 /* ───────── Sections communes ───────── */
+/* Contenu centré : 1120 px de large au plus, marges latérales --gutter */
 main > section:not(.hero) {
   position: relative;
-  padding: clamp(96px, 14vh, 170px) var(--pad-x);
-  max-width: 1320px;
+  box-sizing: content-box;
+  max-width: var(--content-max);
+  padding: var(--section-space) var(--gutter);
   margin: 0 auto;
 }
 /* Apparitions au scroll (classe ajoutée par utils.reveal) */
@@ -21,13 +23,13 @@ html:not(.reduced-motion) #a-propos { margin-top: -45vh; }
   html:not(.reduced-motion) #a-propos { margin-top: -30vh; }
 }
 
-.section-head { margin-bottom: clamp(40px, 7vh, 80px); }
+.section-head { margin-bottom: var(--head-gap); }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
   margin: 0 0 18px;
-  font-size: 12px; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
   color: var(--mute);
 }
 .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--em); }
-.section-head h2 { font-size: clamp(42px, 6vw, 86px); }
+.section-head h2 { font-size: var(--fs-title); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; max-width: 24ch; }
 

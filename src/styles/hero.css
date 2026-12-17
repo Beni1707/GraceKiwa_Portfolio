@@ -54,7 +54,7 @@
 /* ── Plan 2 : le nom ── */
 .hero-name {
   position: absolute; inset: 0; margin: 0;
-  font: 800 calc(clamp(72px, 11.5vw, 200px) * var(--name-fit, 1))/0.95 'Plus Jakarta Sans', var(--sans);
+  font: 800 calc(clamp(72px, 11.5vw, 200px) * var(--name-fit, 1))/0.95 var(--font);
   letter-spacing: -0.03em;
   color: var(--ink);
   pointer-events: none;
@@ -74,7 +74,7 @@
 .hero-kicker {
   position: absolute; left: 0; right: 0; top: 0; margin: 0;
   text-align: center;
-  font: 600 clamp(14px, 1.15vw, 17px)/1.2 'Plus Jakarta Sans', var(--sans);
+  font: 600 clamp(14px, 1.15vw, 17px)/1.2 var(--font);
   letter-spacing: 0.06em;
   color: var(--em);
   pointer-events: none;
@@ -106,7 +106,7 @@
 .hero-pitch:not(.is-docked)::before { display: none; }
 .hero-tagline {
   margin: 0;
-  font: 700 clamp(22px, 2.4vw, 34px)/1.22 'Plus Jakarta Sans', var(--sans);
+  font: 700 clamp(22px, 2.4vw, 34px)/1.22 var(--font);
   letter-spacing: -0.01em;
   color: var(--ink);
   text-wrap: balance;
@@ -116,7 +116,7 @@
 .hero-hint {
   position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   display: grid; justify-items: center; gap: 10px;
-  color: var(--mute); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--mute); font-size: 12px; font-weight: 500; letter-spacing: 0.06em;
   pointer-events: none;
 }
 .hero-hint i { width: 1px; height: 30px; background: linear-gradient(var(--em), transparent); animation: hint 2.2s var(--out) infinite; transform-origin: top; }

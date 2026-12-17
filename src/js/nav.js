@@ -4,12 +4,11 @@
  * - « Accueil » remonte tout en haut (l'appareil reprend sa pose de départ) ;
  * - sous 1024 px : bouton hamburger et panneau en demi-page qui glisse depuis la droite
  *   (dialogue modal : focus piégé, Échap, fond assombri, glissement vers la droite,
- *   défilement de la page bloqué).
+ *   défilement de la page bloqué). En bas du panneau : e-mail et téléphone.
  * À appeler après la création de l'épinglage de l'accueil (ordre des ScrollTrigger).
  */
 import { ScrollTrigger, getLenis } from './smooth.js';
-import { ICONS } from './contact.js';
-import contact from '../data/contact.json';
+import { ICONS, CONTACTS } from './contact.js';
 
 const SECTIONS = ['a-propos', 'galerie', 'temoignages', 'contact'];
 
@@ -23,15 +22,9 @@ export function initNav() {
   /* Panneau : mêmes liens que le menu, puis les icônes de contact */
   panel.querySelector('.menu-links').innerHTML = [...nav.querySelectorAll('.nav-btn')]
     .map((a, i) => `<li style="--n:${i}">${a.outerHTML}</li>`).join('');
-  const social = [
-    { key: 'email', label: 'E-mail', href: contact.email && `mailto:${contact.email}` },
-    { key: 'phone', label: 'Téléphone', href: contact.phone && `tel:${contact.phone.replace(/[^\d+]/g, '')}` },
-    { key: 'linkedin', label: 'LinkedIn', href: contact.linkedin, external: true },
-    { key: 'instagram', label: 'Instagram', href: contact.instagram, external: true },
-  ];
-  panel.querySelector('.menu-social').innerHTML = social.map((s) => s.href
-    ? `<li><a class="menu-icon" href="${s.href}" aria-label="${s.label}"${s.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${ICONS[s.key]}</a></li>`
-    : `<li><span class="menu-icon is-disabled" role="img" aria-label="${s.label} : à fournir">${ICONS[s.key]}</span></li>`).join('');
+  // e-mail et téléphone (mêmes données que la section « Me contacter »)
+  panel.querySelector('.menu-social').innerHTML = CONTACTS.map((c) =>
+    `<li><a class="menu-icon" href="${c.href}" aria-label="${c.action} ${c.value}">${ICONS[c.key]}</a></li>`).join('');
 
   const links = [...document.querySelectorAll('[data-spy]')];
 

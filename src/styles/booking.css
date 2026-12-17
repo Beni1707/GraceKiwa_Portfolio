@@ -12,11 +12,11 @@ html:has(.booking-page) { scroll-padding-top: 110px; }
 .booking-head { margin-bottom: clamp(28px, 5vh, 48px); }
 .booking-head .eyebrow {
   display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px;
-  font-size: 12px; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase; color: var(--mute);
+  font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--mute);
 }
 .booking-head .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--em); }
-.booking-head h1 { font-size: clamp(44px, 7vw, 84px); }
-.booking-intro { margin: 18px 0 0; max-width: 52ch; color: #b9bdb9; font-size: 17px; }
+.booking-head h1 { font-size: clamp(32px, 4vw, 52px); }
+.booking-intro { margin: 14px 0 0; max-width: 60ch; color: #b9bdb9; font-size: var(--fs-body); }
 
 /* Formulaire */
 .booking-form {
@@ -25,18 +25,18 @@ html:has(.booking-page) { scroll-padding-top: 110px; }
   border: 1px solid var(--line); border-radius: 22px;
   background: var(--card);
 }
-.form-note { margin: 0; color: var(--mute); font-size: 14px; }
+.form-note { margin: 0; color: var(--mute); font-size: var(--fs-small); font-weight: 500; }
 .req { color: var(--em); }
 .optional { color: var(--mute); font-size: 14px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 
 .field { display: grid; gap: 8px; align-content: start; }
-.field label, .contact-group legend { font-size: 15px; font-weight: 400; color: var(--ink); }
+.field label, .contact-group legend { font-size: 15px; font-weight: 600; color: var(--ink); }
 .field input, .field select {
   width: 100%; min-height: 48px; padding: 11px 14px;
   border: 1px solid rgba(242, 240, 234, 0.22); border-radius: 11px;
   background: rgba(242, 240, 234, 0.04); color: var(--ink);
-  font: 400 16px/1.3 var(--sans);   /* 16 px : pas de zoom automatique sur iPhone */
+  font: 400 16px/1.3 var(--font);   /* 16 px : pas de zoom automatique sur iPhone */
   transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
 .field input::placeholder { color: rgba(242, 240, 234, 0.38); }
@@ -119,7 +119,7 @@ html:has(.booking-page) { scroll-padding-top: 110px; }
 .booking-done.is-in .ring { animation: draw 0.7s var(--out) 0.1s forwards; }
 .booking-done.is-in .tick { animation: draw 0.45s var(--out) 0.6s forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-.booking-done-title { font-size: clamp(36px, 5vw, 56px); outline: none; }
+.booking-done-title { font-size: var(--fs-title); outline: none; }
 .booking-done-text { margin: 0; max-width: 46ch; color: #c9ccc9; }
 .booking-done-recap { margin: 0; color: var(--mute); font-size: 15px; }
 .booking-done-event { color: var(--em); }

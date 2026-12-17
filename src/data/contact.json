@@ -1,10 +1,6 @@
 {
-  "_aide": "Remplace chaque valeur vide par la vraie coordonnée. Une valeur vide affiche « À fournir » et le lien est désactivé.",
-  "email": "",
-  "phone": "",
-  "phoneDisplay": "",
-  "linkedin": "",
-  "instagram": "",
-  "instagramHandle": "",
-  "siteUrl": ""
+  "_aide": "Coordonnées affichées dans la section « Me contacter » et dans le menu mobile. phone : numéro international sans espaces (lien tel:) ; phoneDisplay : numéro tel qu'affiché.",
+  "email": "gracekiwa20@gmail.com",
+  "phone": "+243828384890",
+  "phoneDisplay": "+243 828 384 890"
 }

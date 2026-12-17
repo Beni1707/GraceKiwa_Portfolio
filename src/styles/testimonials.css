@@ -2,14 +2,15 @@
 /* Mur de messages : 2 × 2 (ordinateur), 2 colonnes (tablette), carrousel aimanté (téléphone) */
 /* 3 cartes : rangée décalée sur ordinateur (la carte du milieu descend un peu) */
 .testi-track {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start;
-  gap: clamp(24px, 3vw, 44px);
+  /* cartes de 340 à 360 px, hauteur selon le contenu */
+  display: grid; grid-template-columns: repeat(3, minmax(0, 360px)); justify-content: center; align-items: start;
+  gap: clamp(20px, 2.4vw, 32px);
   margin: 0; padding: 0; list-style: none;
 }
 .testi-track > :nth-child(2) { margin-top: clamp(0px, 4vw, 56px); }
 /* tablette : 2 colonnes, la 3e carte centrée dessous */
 @media (max-width: 1023px) {
-  .testi-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .testi-track { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; margin-inline: auto; }
   .testi-track > * { grid-column: span 2; }
   .testi-track > :nth-child(2) { margin-top: 0; }
   .testi-track > :nth-child(3) { grid-column: 2 / span 2; }
@@ -39,15 +40,15 @@
 }
 .chat-avatar {
   display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
-  background: #24403a; color: var(--ink); font-size: 14px; font-weight: 400; letter-spacing: 0.04em;
+  background: #24403a; color: var(--ink); font: 500 14px/1 var(--font-chat); letter-spacing: 0.02em;
 }
-.chat-name { font-size: 15px; font-weight: 400; }
+.chat-name { font: 600 15px/1.2 var(--font-chat); }
 .chat-body { padding: 18px 16px 22px; }
 .chat-bubble {
   position: relative; max-width: 92%; margin: 0;
   padding: 10px 12px 8px; border-radius: 0 12px 12px 12px;
   background: #1f2c2a; color: var(--ink);
-  font: 400 15.5px/1.45 var(--sans);
+  font: 400 15px/1.45 var(--font-chat);
 }
 /* petite pointe en haut à gauche */
 .chat-bubble::before {
@@ -55,15 +56,15 @@
   border-top: 9px solid #1f2c2a; border-left: 8px solid transparent;
 }
 .chat-text { white-space: pre-line; overflow-wrap: anywhere; }
-.chat-time { float: right; margin: 8px 0 -2px 14px; color: #8d928f; font-size: 12px; line-height: 1; }
+.chat-time { float: right; margin: 8px 0 -2px 14px; color: #8d928f; font: 400 12px/1 var(--font-chat); }
 .chat-bubble::after { content: ''; display: block; clear: both; }
 
 .testi-quote { margin: 0; }
-.testi-quote p { margin: 0; font: italic 300 clamp(22px, 2vw, 28px)/1.35 var(--serif); }
+.testi-quote p { margin: 0; font: italic 500 var(--fs-quote)/1.55 var(--font); }
 .testi-who { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; align-items: baseline; }
-.testi-name { font-weight: 400; font-size: 15px; letter-spacing: 0.02em; }
-.testi-event { color: var(--mute); font-size: 14px; }
-.testi-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin: -8px 0 0; font-size: 13px; }
+.testi-name { font-weight: 700; font-size: 16px; }
+.testi-event { color: var(--mute); font-size: var(--fs-small); font-weight: 500; }
+.testi-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin: -8px 0 0; font-size: 13px; font-weight: 500; }
 .testi-foot:empty { display: none; }
 .testi-source { color: var(--mute); }
 .testi-album { color: var(--em); text-underline-offset: 3px; }
