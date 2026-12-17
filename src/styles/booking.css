@@ -2,6 +2,7 @@
 html:has(.booking-page) { scroll-padding-top: 110px; }
 .site-header--booking { position: sticky; background: rgba(11, 13, 12, 0.92); }
 .site-header--booking .back-link { min-height: 44px; }
+.back-short { display: none; }
 
 .booking {
   width: min(100% - 2 * var(--pad-x), 760px);
@@ -133,4 +134,6 @@ html:has(.booking-page) { scroll-padding-top: 110px; }
   .contact-group { padding: 14px; }
   .btn-submit { width: 100%; }
   .site-header--booking .back-link { padding: 8px 12px; font-size: 14px; }
+  .back-long { display: none; }
+  .back-short { display: inline; }
 }

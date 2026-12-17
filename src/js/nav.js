@@ -9,6 +9,7 @@
  */
 import { ScrollTrigger, getLenis } from './smooth.js';
 import { ICONS, CONTACTS } from './contact.js';
+import { t } from './i18n.js';
 
 const SECTIONS = ['a-propos', 'galerie', 'temoignages', 'contact'];
 
@@ -70,7 +71,7 @@ export function initNav() {
     const lenis = getLenis();
     clearTimeout(closeTimer);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    toggle.setAttribute('aria-label', open ? t('menu.close') : t('menu.open'));
     document.documentElement.classList.toggle('menu-open', open);
     if (open) {
       panel.hidden = false;

@@ -11,6 +11,7 @@ import './styles/base.css';
 import './styles/header.css';
 import './styles/booking.css';
 import { mountStaticLogos } from './js/logo.js';
+import { applyI18n, t, lang } from './js/i18n.js';
 import { EVENT_TYPES, OTHER, validate, normalizePhone } from './js/booking-rules.js';
 
 /*
@@ -19,6 +20,7 @@ import { EVENT_TYPES, OTHER, validate, normalizePhone } from './js/booking-rules
  * Après la confirmation, le formulaire est vidé et les variables effacées.
  */
 
+applyI18n();
 mountStaticLogos();
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
@@ -34,7 +36,10 @@ const status = form.querySelector('.form-status');
 // L'adresse d'envoi vient de la configuration (attribut action pour la forme)
 form.action = config.FORM_ENDPOINT || '';
 
-select.insertAdjacentHTML('beforeend', EVENT_TYPES.map((t) => `<option value="${t}">${t}</option>`).join(''));
+// la valeur envoyée reste en français (stockage et validation serveur inchangés) ; seul le libellé est traduit
+const eventLabel = (v) => (lang === 'en' ? t(`event.${v}`) : v);
+select.options[0].textContent = t('booking.choose');
+EVENT_TYPES.forEach((v) => select.add(new Option(eventLabel(v), v)));
 
 /* ── « Autre » : ouverture animée ; masqué = valeur vidée, plus obligatoire ── */
 function syncOther() {
@@ -87,7 +92,8 @@ function showError(key, msg) {
 }
 
 function check() {
-  const errors = validate(read());
+  // messages dans la langue de la page (les règles restent celles de booking-rules.js)
+  const errors = Object.fromEntries(Object.keys(validate(read())).map((k) => [k, t(`err.${k}`)]));
   FIELDS.forEach((k) => showError(k, errors[k]));
   showError('contact', errors.contact);
   return errors;
@@ -113,9 +119,7 @@ form.addEventListener('submit', async (e) => {
     const order = ['prenom', 'nom', 'contact', 'email', 'whatsapp', 'typeEvenement', 'typeEvenementAutre'];
     const first = order.find((k) => errors[k]);
     (first === 'contact' ? inputOf('email') : inputOf(first))?.focus();
-    status.textContent = keys.length > 1
-      ? `${keys.length} points à corriger avant l'envoi.`
-      : 'Un point à corriger avant l’envoi.';
+    status.textContent = keys.length > 1 ? t('booking.fixMany', { n: keys.length }) : t('booking.fixOne');
     return;
   }
 
@@ -133,7 +137,7 @@ form.addEventListener('submit', async (e) => {
     dateEnvoi: new Date().toISOString(),
   };
   // seules ces deux valeurs servent à la confirmation
-  const summary = { prenom: payload.prenom, evenement: payload.typeEvenementAutre || payload.typeEvenement };
+  const summary = { prenom: payload.prenom, evenement: payload.typeEvenementAutre || eventLabel(payload.typeEvenement) };
 
   try {
     // Anti-spam : un robot a rempli le champ invisible → confirmation, sans rien traiter
@@ -160,7 +164,7 @@ form.addEventListener('submit', async (e) => {
     }
     showConfirmation(summary);
   } catch {
-    status.textContent = 'L’envoi a échoué. Vérifiez votre connexion et réessayez.';
+    status.textContent = t('booking.failed');
     setSending(false);
   } finally {
     // aucune donnée du formulaire ne reste en mémoire
@@ -174,13 +178,13 @@ function setSending(on) {
   submit.disabled = on;
   submit.classList.toggle('is-loading', on);
   submit.setAttribute('aria-busy', String(on));
-  submit.querySelector('.btn-label').textContent = on ? 'Envoi en cours…' : 'Envoyer ma demande';
+  submit.querySelector('.btn-label').textContent = on ? t('booking.sending') : t('booking.send');
 }
 
 /** Remplace le formulaire (fondu) par le panneau de confirmation, puis vide le formulaire. */
 function showConfirmation(summary) {
   // textContent uniquement : rien de ce qu'a saisi le visiteur n'est interprété comme du HTML
-  done.querySelector('.booking-done-title').textContent = `Merci, ${summary.prenom}\u00a0!`;
+  done.querySelector('.booking-done-title').textContent = t('booking.thanks', { prenom: summary.prenom });
   done.querySelector('.booking-done-event').textContent = summary.evenement;
   const reveal = () => {
     form.hidden = true;

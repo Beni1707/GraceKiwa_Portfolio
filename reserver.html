@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-title-key="meta.bookTitle">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,11 +9,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' __INLINE_SCRIPT_HASHES__; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Réserver · Grace Kiwa Photographe</title>
-  <meta name="description" content="Réservez Grace Kiwa, photographe à Kinshasa, pour votre mariage, anniversaire, conférence, séance shooting ou événement.">
+  <meta name="description" data-i18n-attr="content:meta.bookDescription" content="Réservez Grace Kiwa, photographe à Kinshasa, pour votre mariage, anniversaire, conférence, séance shooting ou événement.">
   <link rel="canonical" href="https://beni1707.github.io/GraceKiwa_Portfolio/reserver.html">
+  <link rel="alternate" hreflang="fr" href="https://beni1707.github.io/GraceKiwa_Portfolio/reserver.html">
+  <link rel="alternate" hreflang="en" href="https://beni1707.github.io/GraceKiwa_Portfolio/reserver.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://beni1707.github.io/GraceKiwa_Portfolio/reserver.html">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Réserver · Grace Kiwa Photographe">
+  <meta property="og:locale" content="fr_FR" data-i18n-attr="content:meta.locale">
+  <meta property="og:title" data-i18n-attr="content:meta.bookTitle" content="Réserver · Grace Kiwa Photographe">
   <meta property="og:url" content="https://beni1707.github.io/GraceKiwa_Portfolio/reserver.html">
   <meta property="og:image" content="https://beni1707.github.io/GraceKiwa_Portfolio/img/og-image.jpg">
   <meta name="theme-color" content="#0b0d0c">
@@ -29,57 +32,60 @@
   <script src="config.js"></script>
 </head>
 <body class="booking-page">
-  <a class="skip-link" href="#reservation">Aller au formulaire</a>
+  <a class="skip-link" href="#reservation" data-i18n="a11y.skipForm">Aller au formulaire</a>
 
   <header class="site-header site-header--booking">
-    <a class="brand" href="index.html" aria-label="Grace Kiwa Photography, retour à l'accueil">
+    <a class="brand" href="index.html" aria-label="Grace Kiwa Photography, retour à l'accueil" data-i18n-attr="aria-label:a11y.brandHome">
       <svg class="brand-mark" id="mini" viewBox="-195 -220 390 390" aria-hidden="true"></svg>
       <svg class="brand-word" id="brand-word" viewBox="-138 -31 276 68" aria-hidden="true"></svg>
     </a>
-    <a class="nav-btn back-link" href="index.html"><span aria-hidden="true">←</span>&nbsp;Retour à l'accueil</a>
+    <div class="lang-switch" role="group" aria-label="Langue" data-i18n-attr="aria-label:lang.label">
+      <a data-lang="fr" hreflang="fr" lang="fr" aria-label="Français">FR</a><a data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+    </div>
+    <a class="nav-btn back-link" href="index.html" data-i18n="book.back"><span aria-hidden="true">←</span>&nbsp;<span class="back-long">Retour à l'accueil</span><span class="back-short">Accueil</span></a>
   </header>
 
   <main id="reservation" class="booking" tabindex="-1">
     <div class="booking-head">
-      <p class="eyebrow">Réservation</p>
-      <h1>Réservons <em>votre</em> date</h1>
-      <p class="booking-intro">Parlez-moi de votre événement : je vous recontacte rapidement par e-mail ou sur WhatsApp.</p>
+      <p class="eyebrow" data-i18n="book.eyebrow">Réservation</p>
+      <h1 data-i18n="book.title">Réservons <em>votre</em> date</h1>
+      <p class="booking-intro" data-i18n="book.intro">Parlez-moi de votre événement : je vous recontacte rapidement par e-mail ou sur WhatsApp.</p>
     </div>
 
     <form class="booking-form" method="POST" action="" novalidate autocomplete="off">
-      <p class="form-note">Les champs marqués <span class="req" aria-hidden="true">*</span><span class="visually-hidden">d'un astérisque</span> sont obligatoires.</p>
+      <p class="form-note" data-i18n="book.note">Les champs marqués <span class="req" aria-hidden="true">*</span><span class="visually-hidden">d'un astérisque</span> sont obligatoires.</p>
 
       <div class="form-row">
         <div class="field" data-field="prenom">
-          <label for="f-prenom">Prénom <span class="req" aria-hidden="true">*</span></label>
+          <label for="f-prenom" data-i18n="book.prenom">Prénom <span class="req" aria-hidden="true">*</span></label>
           <input id="f-prenom" name="prenom" type="text" autocomplete="given-name" required aria-required="true" aria-describedby="e-prenom" maxlength="80">
           <p class="field-error" id="e-prenom" aria-live="polite"></p>
         </div>
         <div class="field" data-field="nom">
-          <label for="f-nom">Nom <span class="req" aria-hidden="true">*</span></label>
+          <label for="f-nom" data-i18n="book.nom">Nom <span class="req" aria-hidden="true">*</span></label>
           <input id="f-nom" name="nom" type="text" autocomplete="family-name" required aria-required="true" aria-describedby="e-nom" maxlength="80">
           <p class="field-error" id="e-nom" aria-live="polite"></p>
         </div>
       </div>
 
       <div class="field" data-field="postnom">
-        <label for="f-postnom">Post-nom <span class="optional">(facultatif)</span></label>
+        <label for="f-postnom" data-i18n="book.postnom">Post-nom <span class="optional">(facultatif)</span></label>
         <input id="f-postnom" name="postnom" type="text" autocomplete="additional-name" maxlength="80">
       </div>
 
       <fieldset class="contact-group" aria-describedby="contact-hint e-contact">
-        <legend>Comment vous joindre&nbsp;? <span class="req" aria-hidden="true">*</span></legend>
-        <p class="field-hint" id="contact-hint">Au moins l'un des deux : e-mail ou WhatsApp.</p>
+        <legend data-i18n="book.reach">Comment vous joindre&nbsp;? <span class="req" aria-hidden="true">*</span></legend>
+        <p class="field-hint" id="contact-hint" data-i18n="book.reachHint">Au moins l'un des deux : e-mail ou WhatsApp.</p>
         <div class="form-row">
           <div class="field" data-field="email">
-            <label for="f-email">Adresse e-mail</label>
-            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email" maxlength="160" placeholder="nom@domaine.com">
+            <label for="f-email" data-i18n="book.email">Adresse e-mail</label>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email" maxlength="160" placeholder="nom@domaine.com" data-i18n-attr="placeholder:book.emailPlaceholder">
             <p class="field-error" id="e-email" aria-live="polite"></p>
           </div>
           <div class="field" data-field="whatsapp">
-            <label for="f-whatsapp">Numéro WhatsApp</label>
+            <label for="f-whatsapp" data-i18n="book.whatsapp">Numéro WhatsApp</label>
             <input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="whatsapp-hint e-whatsapp" maxlength="24" placeholder="+243 812 345 678">
-            <p class="field-hint" id="whatsapp-hint">Avec l'indicatif du pays, par exemple +243.</p>
+            <p class="field-hint" id="whatsapp-hint" data-i18n="book.whatsappHint">Avec l'indicatif du pays, par exemple +243.</p>
             <p class="field-error" id="e-whatsapp" aria-live="polite"></p>
           </div>
         </div>
@@ -87,7 +93,7 @@
       </fieldset>
 
       <div class="field" data-field="typeEvenement">
-        <label for="f-type">Type d'événement <span class="req" aria-hidden="true">*</span></label>
+        <label for="f-type" data-i18n="book.type">Type d'événement <span class="req" aria-hidden="true">*</span></label>
         <div class="select-wrap">
           <select id="f-type" name="typeEvenement" autocomplete="off" required aria-required="true" aria-describedby="e-typeEvenement">
             <option value="" selected disabled>Choisissez…</option>
@@ -100,7 +106,7 @@
       <div class="field-collapse" id="other-wrap" inert>
         <div class="field-collapse-inner">
           <div class="field" data-field="typeEvenementAutre">
-            <label for="f-autre">Précisez le type d'événement <span class="req" aria-hidden="true">*</span></label>
+            <label for="f-autre" data-i18n="book.other">Précisez le type d'événement <span class="req" aria-hidden="true">*</span></label>
             <input id="f-autre" name="typeEvenementAutre" type="text" autocomplete="off" maxlength="120" aria-describedby="e-typeEvenementAutre">
             <p class="field-error" id="e-typeEvenementAutre" aria-live="polite"></p>
           </div>
@@ -109,14 +115,14 @@
 
       <!-- Anti-spam : champ invisible que seuls les robots remplissent -->
       <div class="hp" aria-hidden="true">
-        <label for="f-site">Ne pas remplir ce champ</label>
+        <label for="f-site" data-i18n="book.honeypot">Ne pas remplir ce champ</label>
         <input id="f-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
       </div>
 
       <div class="form-actions">
         <button class="btn-cta btn-submit" type="submit">
           <span class="spinner" aria-hidden="true"></span>
-          <span class="btn-label">Envoyer ma demande</span>
+          <span class="btn-label" data-i18n="booking.send">Envoyer ma demande</span>
         </button>
         <p class="form-status" role="status" aria-live="polite"></p>
       </div>
@@ -129,17 +135,17 @@
         <path class="tick" d="M20 33.5l8 8 16-17" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <h2 class="booking-done-title" tabindex="-1">Merci&nbsp;!</h2>
-      <p class="booking-done-text">Votre demande de réservation a bien été transmise. Grace Kiwa vous recontactera très prochainement pour discuter de votre projet.</p>
-      <p class="booking-done-recap">Type d'événement&nbsp;: <span class="booking-done-event"></span></p>
+      <p class="booking-done-text" data-i18n="book.doneText">Votre demande de réservation a bien été transmise. Grace Kiwa vous recontactera très prochainement pour discuter de votre projet.</p>
+      <p class="booking-done-recap" data-i18n="book.doneRecap">Type d'événement&nbsp;: <span class="booking-done-event"></span></p>
       <div class="booking-done-actions">
-        <a class="nav-btn" href="index.html"><span aria-hidden="true">←</span>&nbsp;Retour à l'accueil</a>
-        <a class="btn-cta" href="index.html#galerie">Voir la galerie</a>
+        <a class="nav-btn" href="index.html" data-i18n="book.doneHome"><span aria-hidden="true">←</span>&nbsp;Retour à l'accueil</a>
+        <a class="btn-cta" href="index.html#galerie" data-i18n="book.doneGallery">Voir la galerie</a>
       </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>© <span data-year></span> Grace Kiwa · Photographies © Grace Kiwa</p>
+    <p data-i18n="footer.rights">© <span data-year></span> Grace Kiwa · Photographies © Grace Kiwa</p>
   </footer>
 
   <script type="module" src="/src/reserve.js"></script>

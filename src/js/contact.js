@@ -6,6 +6,7 @@
  */
 import { esc, reveal } from './utils.js';
 import contact from '../data/contact.json';
+import { t } from './i18n.js';
 
 export const ICONS = {
   email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m3.8 6.6 8.2 6.3 8.2-6.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
@@ -14,8 +15,8 @@ export const ICONS = {
 
 /** Moyens de contact (utilisés aussi par le menu mobile). */
 export const CONTACTS = [
-  { key: 'email', label: 'E-mail', value: contact.email, href: `mailto:${contact.email}`, action: 'Écrire un e-mail à' },
-  { key: 'phone', label: 'Téléphone', value: contact.phoneDisplay || contact.phone, href: `tel:${contact.phone}`, action: 'Appeler le' },
+  { key: 'email', label: t('contact.email'), value: contact.email, href: `mailto:${contact.email}`, action: t('contact.emailAction'), copy: t('contact.copyEmail') },
+  { key: 'phone', label: t('contact.phone'), value: contact.phoneDisplay || contact.phone, href: `tel:${contact.phone}`, action: t('contact.phoneAction'), copy: t('contact.copyPhone') },
 ].filter((c) => c.value);
 
 export function initContact({ reduced }) {
@@ -26,7 +27,7 @@ export function initContact({ reduced }) {
       <span class="contact-label">${c.label}</span>
       <span class="contact-value" translate="no">${esc(c.value)}</span>
       <a class="contact-link" href="${esc(c.href)}" aria-label="${c.action} ${esc(c.value)}"></a>
-      <button type="button" class="contact-copy" data-copy="${esc(c.value)}" aria-label="Copier ${c.label === 'E-mail' ? "l'adresse e-mail" : 'le numéro'}">Copier</button>
+      <button type="button" class="contact-copy" data-copy="${esc(c.value)}" aria-label="${c.copy}">${t('contact.copy')}</button>
     </li>`).join('');
 
   list.addEventListener('click', async (e) => {
@@ -43,10 +44,10 @@ export function initContact({ reduced }) {
       range.selectNodeContents(card.querySelector('.contact-value'));
       const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
     }
-    btn.textContent = ok ? 'Copié' : 'Sélectionné';
+    btn.textContent = ok ? t('contact.copied') : t('contact.selected');
     btn.classList.toggle('is-done', ok);
     clearTimeout(btn._t);
-    btn._t = setTimeout(() => { btn.textContent = 'Copier'; btn.classList.remove('is-done'); }, 2000);
+    btn._t = setTimeout(() => { btn.textContent = t('contact.copy'); btn.classList.remove('is-done'); }, 2000);
   });
 
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });

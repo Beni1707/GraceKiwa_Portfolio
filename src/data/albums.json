@@ -1,12 +1,17 @@
 {
-  "_aide": "Trois albums. Les originaux sont dans photos/originales/<dossier>/ ; « npm run optimize-images » génère les WebP dans public/albums/<id>/ et remplit « photos » (ne pas modifier à la main). selection : noms des photos, dans l'ordre d'affichage (casse, espaces et extension ignorés : « mariage15 » trouve « Mariage15.jpeg ») ; « * » = toutes les autres photos du dossier, par ordre numérique. couverture : nom de la photo de couverture. details : texte alternatif (alt), point focal (« x% y% ») et légende éventuelle de chaque photo. Un album d'une seule photo s'affiche automatiquement en grand (legende + noteUnique).",
+  "_aide": "Trois albums. Les originaux sont dans photos/originales/<dossier>/ ; « npm run optimize-images » génère les WebP dans public/albums/<id>/ et remplit « photos » (ne pas modifier à la main). selection : noms des photos, dans l'ordre d'affichage (casse, espaces et extension ignorés : « mariage15 » trouve « Mariage15.jpeg ») ; « * » = toutes les autres photos du dossier, par ordre numérique. couverture : nom de la photo de couverture. details : texte alternatif (alt), point focal (« x% y% ») et légende éventuelle de chaque photo. Un album d'une seule photo s'affiche automatiquement en grand (legende + noteUnique). Version anglaise : titreEn, evenementsEn, noteUniqueEn, et altEn / legendeEn dans « details ».",
   "albums": [
     {
       "id": "mariage",
       "titre": "Mariage",
+      "titreEn": "Wedding",
       "evenements": [
         "Elie Ndualu, mariage complet",
         "Autres mariages"
+      ],
+      "evenementsEn": [
+        "Elie Ndualu, full wedding",
+        "Other weddings"
       ],
       "dossier": "mariage",
       "selection": [
@@ -22,27 +27,33 @@
       "details": {
         "mariage15": {
           "alt": "Collage de quatre portraits des mariés dans un jardin, elle en robe blanche drapée, lui en costume gris clair",
-          "pointFocal": "50% 50%"
+          "pointFocal": "50% 50%",
+          "altEn": "Collage of four portraits of the newlyweds in a garden, she in a draped white gown, he in a light grey suit"
         },
         "mariage14": {
           "alt": "Collage des mariés : la mariée en robe de dentelle tient son bouquet, puis le couple pose front contre front",
-          "pointFocal": "50% 50%"
+          "pointFocal": "50% 50%",
+          "altEn": "Collage of the newlyweds: the bride in a lace gown holds her bouquet, then the couple poses forehead to forehead"
         },
         "mariage11": {
           "alt": "Collage du couple dans un parc, elle en robe ornée de fleurs, lui en costume vert d'eau",
-          "pointFocal": "50% 45%"
+          "pointFocal": "50% 45%",
+          "altEn": "Collage of the couple in a park, she in a dress adorned with flowers, he in a sea-green suit"
         },
         "mariage13": {
           "alt": "Collage de la réception : la mariée en robe dorée boit un verre, puis danse avec le marié",
-          "pointFocal": "50% 50%"
+          "pointFocal": "50% 50%",
+          "altEn": "Collage of the reception: the bride in a golden gown has a drink, then dances with the groom"
         },
         "mariage6": {
           "alt": "La mariée en robe de princesse et long voile sourit sous les arbres, bouquet à la main",
-          "pointFocal": "50% 30%"
+          "pointFocal": "50% 30%",
+          "altEn": "The bride in a princess gown and long veil smiles under the trees, bouquet in hand"
         },
         "mariage1": {
           "alt": "Le marié glisse l'alliance au doigt de la mariée",
-          "pointFocal": "55% 45%"
+          "pointFocal": "55% 45%",
+          "altEn": "The groom slips the wedding ring onto the bride's finger"
         }
       },
       "photos": [
@@ -57,7 +68,8 @@
           "apercu": "data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAABwBgCdASoUABwAPu1qqk8ppiOiMBgIATAdiWIArDOk8HjQJ4iL8DLaG8iLMn74m8+iiP6GVCUvw0q8cAAAzgfIv0kx8S4ECFwcYGnTGVVbdXnPYSPEdyzRlOkLCdlFRIWTN4QwnxzCgO2/H2mNXflh7a+LRFE0pQjTpHWvzGOvtM8WwoOfj13dvVgLsz8N7DbJv+xNt49Vjh8IjoWnDBCpZKk6V0hcfXquXAY7ta18iXp3Vj4vl7tWMc9S+ZR6Gfb3eD6LqPYPYSv0PCf0AXW/r2RQ9vPCCx5oUb2c5kZTZSz7RFa/Qb2NH/n2X+Jou5m+k79cuQ12vMmKF0j7I0vp7zQwo5VRysVyeA1fC47lgAAA",
           "couleur": "#868980",
           "alt": "Collage de quatre portraits des mariés dans un jardin, elle en robe blanche drapée, lui en costume gris clair",
-          "pointFocal": "50% 50%"
+          "pointFocal": "50% 50%",
+          "altEn": "Collage of four portraits of the newlyweds in a garden, she in a draped white gown, he in a light grey suit"
         },
         {
           "cle": "mariage14",
@@ -70,7 +82,8 @@
           "apercu": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4IPYAAACQBgCdASoUABwAPu1irFAppSQisBgIATAdiUAXYIEDsBrXeEU37I+jZsbEElXl13QBIz5/ybW0R4ezDy7oAP68TifT2ioQobbMNUUBfko3efc5BSsKpAj9ryyUPIH2rB9TGYBAFX+talttaTAE6Gmeya/o2JhqxPqJXoNoN75itcUGsfS3ZP2dCYmA45Oea+jhPBKZZAH6cP3Z7YJhjDsZnst6YR7E1L9XllYVrPS6EFQKdeEsR9ZQOPASl1j4djXIumu70SM1mzgiPQl8GxNSfchjLM4odmF1PjIrjhHKofajm0cCzuBfPd5rgUeQ8fiHu1RIAAA=",
           "couleur": "#9f9997",
           "alt": "Collage des mariés : la mariée en robe de dentelle tient son bouquet, puis le couple pose front contre front",
-          "pointFocal": "50% 50%"
+          "pointFocal": "50% 50%",
+          "altEn": "Collage of the newlyweds: the bride in a lace gown holds her bouquet, then the couple poses forehead to forehead"
         },
         {
           "cle": "mariage11",
@@ -83,7 +96,8 @@
           "apercu": "data:image/webp;base64,UklGRggBAABXRUJQVlA4IPwAAADQBQCdASoUABwAPu1irVAppSQisBgIATAdiWMAv2rpBmNau6AGBdzw21RC0HRc1/9mkACda/gAAP7i6JohUVQZZgruiUiwe4kuL9FUbp6cUn+P0Hrblo7eMpjd9XDtzGW+kEYMIrb+GblBGVH4kvw270YXuHO47fw0OD26OBGNQ6B+4qMamtvHO8pvV5922GnMZ33LGVrwhNvsKz7pZ4cf9TqcMbldKzNt1up0fHTjNfX2/a9aWz/C4urljknfp0cXi0fbFtzjP07rvr58+kyStpy71oJYLXC9dgbBRYrKxgHeREQn5q1TjaGCph+/DP6oCZYcohytN93mAAA=",
           "couleur": "#6c7468",
           "alt": "Collage du couple dans un parc, elle en robe ornée de fleurs, lui en costume vert d'eau",
-          "pointFocal": "50% 45%"
+          "pointFocal": "50% 45%",
+          "altEn": "Collage of the couple in a park, she in a dress adorned with flowers, he in a sea-green suit"
         },
         {
           "cle": "mariage13",
@@ -96,7 +110,8 @@
           "apercu": "data:image/webp;base64,UklGRiABAABXRUJQVlA4IBQBAADwBgCdASoUABwAPu1ip02ppaOiMAgBMB2JbACdMoMguQMVYI4FcA68h6f9bhalomclPM7+n8EiVff7yBfQAi1wAOI93tLCrNq7RkhDxA40ZGAs8v0XYI53+68J4nCtXHZwF9PTS/FmA2aY+X+KUdcZD8sWODixvxOZcjguuCb0oKhhvvP85zuIC55coFIYD3Gjs3Jjs1GMvUa0RBh5sEIYrGUx2rCgjw2j/55RWRVNkGBcYDARBa0wx6XWgPDoZ21z6Ud4oZHjfMsJ/Z49I4t7u2FCpC4sVnSjdrumh8Ngx6Ep2bkObp42vzrxaoTZsdv6V2INQo7rdmXDKsMsyHEVh7vesfWJrzf8Gz5FqHGUUjYAAAA=",
           "couleur": "#8b7e73",
           "alt": "Collage de la réception : la mariée en robe dorée boit un verre, puis danse avec le marié",
-          "pointFocal": "50% 50%"
+          "pointFocal": "50% 50%",
+          "altEn": "Collage of the reception: the bride in a golden gown has a drink, then dances with the groom"
         },
         {
           "cle": "mariage6",
@@ -109,7 +124,8 @@
           "apercu": "data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAADwBQCdASoUAB4APu1qr1CppaQiqAqpMB2JYwCzgmwJUD3vC0oxS9KDyNOMQ4+IsEQ3wA75YBUpGAD+5TjagSD8aeri7uIwB2rhC37+Idlt7lX9M9v7YXMYaYDjhmhxmV736SDJdNrLbX0AAXFz0MEnfd+eFMkX5mlx1fqX6RIj95C5ifcSC0bvEUrcW71dnR6Jr6GEgBoRhO5U4ysrajL7O2yn+cIOZcDuk3FV/vcPRtlmQIXbDb7cqMFoNNOb5FLwBO8Tw6nNSw7dJUGKcqoNu4AcOUYKe0jGRoEzcrZ8uk6ThyeHvbQA",
           "couleur": "#7e8483",
           "alt": "La mariée en robe de princesse et long voile sourit sous les arbres, bouquet à la main",
-          "pointFocal": "50% 30%"
+          "pointFocal": "50% 30%",
+          "altEn": "The bride in a princess gown and long veil smiles under the trees, bouquet in hand"
         },
         {
           "cle": "mariage1",
@@ -122,14 +138,20 @@
           "apercu": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoUAA0APu1iqk2ppaQiMAgBMB2JQBOmUABwOdQXukmlBYL38AAA/NdZ+ai4QhNhZhsxbSnHgbIzdYCRzEWx19nQkr+oDMJF9+wifmeXmAzWu9XXV9cTQlBwub1okAUSYOhfnnmGDVj5SHLQ7QVAAA==",
           "couleur": "#a39fa9",
           "alt": "Le marié glisse l'alliance au doigt de la mariée",
-          "pointFocal": "55% 45%"
+          "pointFocal": "55% 45%",
+          "altEn": "The groom slips the wedding ring onto the bride's finger"
         }
       ]
     },
     {
       "id": "collation",
       "titre": "Collation de grade",
+      "titreEn": "Graduation",
       "evenements": [
+        "Nehemi Noti",
+        "Blessing"
+      ],
+      "evenementsEn": [
         "Nehemi Noti",
         "Blessing"
       ],
@@ -143,27 +165,33 @@
       "details": {
         "collation2": {
           "alt": "Collage d'une diplômée en toge noire et écharpe dorée, un bouquet de fleurs à la main",
-          "pointFocal": "50% 40%"
+          "pointFocal": "50% 40%",
+          "altEn": "Collage of a graduate in a black gown and golden stole, holding a bouquet of flowers"
         },
         "collation": {
           "alt": "Une diplômée en tailleur bleu marine pose avec un bouquet de roses devant un monument",
-          "pointFocal": "50% 30%"
+          "pointFocal": "50% 30%",
+          "altEn": "A graduate in a navy suit poses with a bouquet of roses in front of a monument"
         },
         "collation3": {
           "alt": "Collage de diplômées en toge au milieu de la foule, l'une d'elles prend un selfie",
-          "pointFocal": "50% 35%"
+          "pointFocal": "50% 35%",
+          "altEn": "Collage of graduates in gowns among the crowd, one of them taking a selfie"
         },
         "collation4": {
           "alt": "Portrait en studio d'une diplômée en toge blanche, son diplôme roulé à la main",
-          "pointFocal": "50% 40%"
+          "pointFocal": "50% 40%",
+          "altEn": "Studio portrait of a graduate in a white gown, holding her rolled diploma"
         },
         "collation5": {
           "alt": "Portrait en studio d'un diplômé en blouse blanche, stéthoscope autour du cou, bras croisés",
-          "pointFocal": "50% 40%"
+          "pointFocal": "50% 40%",
+          "altEn": "Studio portrait of a graduate in a white coat, stethoscope around his neck, arms crossed"
         },
         "collation6": {
           "alt": "Une diplômée en toge prend un selfie en souriant pendant la cérémonie",
-          "pointFocal": "38% 45%"
+          "pointFocal": "38% 45%",
+          "altEn": "A graduate in a gown smiles while taking a selfie during the ceremony"
         }
       },
       "photos": [
@@ -178,7 +206,8 @@
           "apercu": "data:image/webp;base64,UklGRiQBAABXRUJQVlA4IBgBAABwBgCdASoUABwAPu1mqk+ppSOiMBgIATAdiWIAuzNl9GYwwTNwZcLxdWjpP8Ip0uzNelNDaR+549fqYwAA/tgzDWbshDv8c5TgtbAxe6a/UiAEUmYs74EDUcbdb2qLi/AHrPTa0vP8h2KC0/wpW9r2lNPinx3c+PnuhIvQe5+JpOfjYHrOBMOJqAP0FsQrSGgpaGY3+SsjjUbomw1rQHm3rB8Ma1wJp2icAP5b55N+/MfZyA1dD2hHUntaOKx2rLrkzJ6x7I/dANVPAxouXWe1iWvs5u5fJqN0frAGAtv5mQVJme2iKoZWa0BBc5Gsl9mCAVPVtNk4JZ5frR251Sid+9ACHXvzGOTzSUniW5AMI/mShoJKVzAA",
           "couleur": "#928584",
           "alt": "Collage d'une diplômée en toge noire et écharpe dorée, un bouquet de fleurs à la main",
-          "pointFocal": "50% 40%"
+          "pointFocal": "50% 40%",
+          "altEn": "Collage of a graduate in a black gown and golden stole, holding a bouquet of flowers"
         },
         {
           "cle": "collation",
@@ -191,7 +220,8 @@
           "apercu": "data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAACQBQCdASoUAB4APu1gqE2ppaOiMAgBMB2JQBdgtYyoGVXFf/Nn1xwc7SmMGQqqBp22tt1BAAD+7jRAum5YVkAgGWJ9gxuuPb05NTB3Dt+0/yN8F4I5JdGUu9ldPtWDHp4L4KNQUc83hdtNjzAPIZLTRvxv36yXIxsUfL8jZ638Gns5DE538ydZHREkaRnFyXZZFzpdlJOHEZtABCmkeAEJqa8ljb6rJ0eEQyH4n6QCazqNOF8UHe6adnEnZMsLwihb9OSg01lVpmfP63BRZNuAGT+mlYvLoWigNWJ1mXpUDvc3S9GdQAAA",
           "couleur": "#998f8d",
           "alt": "Une diplômée en tailleur bleu marine pose avec un bouquet de roses devant un monument",
-          "pointFocal": "50% 30%"
+          "pointFocal": "50% 30%",
+          "altEn": "A graduate in a navy suit poses with a bouquet of roses in front of a monument"
         },
         {
           "cle": "collation3",
@@ -204,7 +234,8 @@
           "apercu": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABwBQCdASoUABwAPu1mq0+ppaOiMBgIATAdiWUAwEjYoM0Lcu32boxjfioBfeRRCxsbvvJAAP2j+uLP9283FGmm/wJYOfWZTrAf+O2Z85S2XEiczlQ1hzbcuLhG9ebePFQ9GHjfbQ6n2imaoXU9B+h5ZXmbRUOwgDb820rflev9tyLmth3NFNO+cOm4DKpgHWedHOKKtdidnfwgF+6uFxSqH4RA02bgOUwRVsBJfGmNt9OIUglmrzhTBLgLQ+ud05OnUrkAAAA=",
           "couleur": "#383231",
           "alt": "Collage de diplômées en toge au milieu de la foule, l'une d'elles prend un selfie",
-          "pointFocal": "50% 35%"
+          "pointFocal": "50% 35%",
+          "altEn": "Collage of graduates in gowns among the crowd, one of them taking a selfie"
         },
         {
           "cle": "collation4",
@@ -217,7 +248,8 @@
           "apercu": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAABwBQCdASoUABkAPu1opU2ppiMiMBgMATAdiWQAqPQQtfFipNyLc2Nn+y9VII8D7WXHUOKAAP7cyracF8L3Kn+Y6X+tS50BIRXRF+IisfzOl5eRb0i7/szlodFNMMkT1Z1ilPN37BM/s61f1A4EnFf4fOhzsFbOFvVijV2rpc1pI4gJE8BjQdV//LoT8PwTUZhjg5LAJgg6SXsElivndH8DmKF5QVIK4QY5daBF5PbuBrsfEZcUhqvK5hnti7XgAAA=",
           "couleur": "#80685d",
           "alt": "Portrait en studio d'une diplômée en toge blanche, son diplôme roulé à la main",
-          "pointFocal": "50% 40%"
+          "pointFocal": "50% 40%",
+          "altEn": "Studio portrait of a graduate in a white gown, holding her rolled diploma"
         },
         {
           "cle": "collation5",
@@ -230,7 +262,8 @@
           "apercu": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAQBQCdASoUABkAPuFWpk2opKOiN/qoARAcCWIAA+VaDYkCRJk86VxOIr8yTXu9mosAAP7u06RgA5NGbUwqIKL7LdCR9QXNWhqlQoG6E9sRzs/WspsavcrD41cevlNfE9XNyKBGE1Zmjb46K9VWfmc8x5cj08Sbo1sMfygTXW82bTEbETr6SY3Jx+Yutz95V8N6mZQ+cUNvitxZQhh71ojolMFo6+sx0MbxHyz2TG37uq8FYAAAAA==",
           "couleur": "#6d5d55",
           "alt": "Portrait en studio d'un diplômé en blouse blanche, stéthoscope autour du cou, bras croisés",
-          "pointFocal": "50% 40%"
+          "pointFocal": "50% 40%",
+          "altEn": "Studio portrait of a graduate in a white coat, stethoscope around his neck, arms crossed"
         },
         {
           "cle": "collation6",
@@ -243,16 +276,22 @@
           "apercu": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADwBACdASoUABQAPu1urlIppiQiqAgBMB2JZwDKAA6DczkXTk5Eq7YC7s4uUfUi4/AAzIO2/2SavJ5EDxJ3FNJZOCqo4sg8XQWYH/a00g6qREWeqEypWpZaOwZrK53D4a7DdJoYPS60plAUHGnBplRLUuFj9jOTkUCSZmy7hb+l725xvPbewQZnwCCwM3Tz7joHpoDRUAA=",
           "couleur": "#393436",
           "alt": "Une diplômée en toge prend un selfie en souriant pendant la cérémonie",
-          "pointFocal": "38% 45%"
+          "pointFocal": "38% 45%",
+          "altEn": "A graduate in a gown smiles while taking a selfie during the ceremony"
         }
       ]
     },
     {
       "id": "shooting",
       "titre": "Séance shooting",
+      "titreEn": "Photo shoot",
       "evenements": [
         "Carmelia, en studio",
         "Séances à domicile"
+      ],
+      "evenementsEn": [
+        "Carmelia, in studio",
+        "Home sessions"
       ],
       "dossier": "autres",
       "selection": [
@@ -261,11 +300,14 @@
       "couverture": "img_5760",
       "pointFocalCouverture": "50% 40%",
       "noteUnique": "D'autres séances arrivent bientôt.",
+      "noteUniqueEn": "More sessions coming soon.",
       "details": {
         "img_5760": {
           "alt": "Portrait en studio d'une femme, le visage encadré par un anneau lumineux qu'elle tient des deux mains",
           "pointFocal": "50% 40%",
-          "legende": "Carmelia — séance shooting en studio"
+          "legende": "Carmelia — séance shooting en studio",
+          "altEn": "Studio portrait of a woman, her face framed by a ring light she holds with both hands",
+          "legendeEn": "Carmelia — studio photo shoot"
         }
       },
       "photos": [
@@ -281,7 +323,9 @@
           "couleur": "#806861",
           "alt": "Portrait en studio d'une femme, le visage encadré par un anneau lumineux qu'elle tient des deux mains",
           "pointFocal": "50% 40%",
-          "legende": "Carmelia — séance shooting en studio"
+          "altEn": "Studio portrait of a woman, her face framed by a ring light she holds with both hands",
+          "legende": "Carmelia — séance shooting en studio",
+          "legendeEn": "Carmelia — studio photo shoot"
         }
       ]
     }

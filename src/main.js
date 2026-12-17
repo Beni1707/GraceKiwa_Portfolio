@@ -23,10 +23,14 @@ import { initGallery } from './js/gallery.js';
 import { initTestimonials } from './js/testimonials.js';
 import { initContact } from './js/contact.js';
 import { reducedMotion } from './js/utils.js';
+import { applyI18n } from './js/i18n.js';
 
 const reduced = reducedMotion();
 document.documentElement.classList.toggle('reduced-motion', reduced);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+// langue d'abord : les sections (et l'accueil, qui mesure ses textes) sont construites traduites
+applyI18n();
 
 const lenis = initSmoothScroll({ reduced });
 mountStaticLogos();

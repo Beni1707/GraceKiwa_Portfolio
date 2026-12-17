@@ -13,7 +13,8 @@ Prérequis : Python 3 et Pillow (pip install pillow ; pour les .heic : pip insta
    - jamais d'agrandissement ; les fichiers déjà à jour ne sont pas régénérés ;
    - un aperçu flou de 20 px et la couleur dominante, affichés pendant le chargement.
 3. La liste « photos » de l'album est réécrite ; les textes alternatifs et points focaux
-   viennent de « details » (à compléter pour toute nouvelle photo).
+   viennent de « details » (à compléter pour toute nouvelle photo), avec altEn / legendeEn
+   pour la version anglaise.
 
 Correspondance des noms insensible à la casse, aux espaces et à l'extension :
 « mariage15 » trouve « Mariage15.jpeg », « mariage 15.JPG » ou « mariage15.heic ».
@@ -126,8 +127,12 @@ for album in data["albums"]:
             "alt": d.get("alt") or f"À DÉCRIRE : photo de l'album {album['titre']}",
             "pointFocal": d.get("pointFocal", "50% 50%"),
         }
+        if d.get("altEn"):
+            photo["altEn"] = d["altEn"]                 # version anglaise du site
         if d.get("legende"):
             photo["legende"] = d["legende"]
+        if d.get("legendeEn"):
+            photo["legendeEn"] = d["legendeEn"]
         photos.append(photo)
         print(f"✓ {aid}/{src.name}")
     for old in out_dir.glob("*.webp"):

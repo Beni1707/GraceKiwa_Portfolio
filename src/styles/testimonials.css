@@ -60,6 +60,7 @@
 .chat-bubble::after { content: ''; display: block; clear: both; }
 
 .testi-quote { margin: 0; }
+.testi-translated { margin: 8px 0 0; color: var(--mute); font-size: 12px; font-weight: 500; }
 .testi-quote p { margin: 0; font: italic 500 var(--fs-quote)/1.55 var(--font); }
 .testi-who { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; align-items: baseline; }
 .testi-name { font-weight: 700; font-size: 16px; }

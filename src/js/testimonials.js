@@ -12,8 +12,9 @@
 import { esc, reveal } from './utils.js';
 import data from '../data/testimonials.json';
 import albums from '../data/albums.json';
+import { t as tr, loc, lang } from './i18n.js';
 
-const albumTitle = (id) => albums.albums.find((a) => a.id === id)?.titre;
+const albumTitle = (id) => loc(albums.albums.find((a) => a.id === id), 'titre');
 
 function card(t, i) {
   const first = esc((t.nom || '').split(' ')[0]);
@@ -21,7 +22,7 @@ function card(t, i) {
   const album = t.album && albumTitle(t.album);
   return `
     <li class="testi-card" style="--tilt:${tilt}deg">
-      <div class="chat" role="group" aria-label="Message original de ${esc(t.nom)}">
+      <div class="chat" role="group" aria-label="${esc(tr('testi.original', { nom: t.nom }))}" lang="fr">
         <div class="chat-bar" aria-hidden="true">
           <span class="chat-avatar">${esc(t.initiales || first.slice(0, 1))}</span>
           <span class="chat-name">${first}</span>
@@ -30,11 +31,11 @@ function card(t, i) {
           <p class="chat-bubble"><span class="chat-text">${esc(t.messageOriginal)}</span>${t.heure ? `<time class="chat-time">${esc(t.heure)}</time>` : ''}</p>
         </div>
       </div>
-      <blockquote class="testi-quote"><p>${esc(t.citation)}</p></blockquote>
-      <p class="testi-who"><span class="testi-name">${esc(t.nom)}</span><span class="testi-event">${esc(t.evenement)}</span></p>
+      <blockquote class="testi-quote"><p>${esc(loc(t, 'citation'))}</p>${lang === 'en' && t.citationEn ? `<p class="testi-translated">${tr('testi.translated')}</p>` : ''}</blockquote>
+      <p class="testi-who"><span class="testi-name">${esc(t.nom)}</span><span class="testi-event">${esc(loc(t, 'evenement'))}</span></p>
       <p class="testi-foot">
-        <span class="testi-source">Message reçu sur WhatsApp</span>
-        ${album ? `<a class="testi-album" href="#album-${esc(t.album)}" aria-label="Voir l'album ${esc(album)}">Voir l'album <span aria-hidden="true">→</span></a>` : ''}
+        <span class="testi-source">${tr('testi.source')}</span>
+        ${album ? `<a class="testi-album" href="#album-${esc(t.album)}" aria-label="${esc(tr('testi.albumAria', { titre: album }))}">${tr('testi.album')} <span aria-hidden="true">→</span></a>` : ''}
       </p>
     </li>`;
 }
@@ -46,7 +47,7 @@ export function initTestimonials({ reduced }) {
   const items = data.items || [];
 
   track.innerHTML = items.map(card).join('');
-  dots.innerHTML = items.map((t, i) => `<button type="button" class="dot" aria-label="Témoignage ${i + 1} : ${esc(t.nom)}"></button>`).join('');
+  dots.innerHTML = items.map((t, i) => `<button type="button" class="dot" aria-label="${esc(tr('testi.dot', { i: i + 1, nom: t.nom }))}"></button>`).join('');
 
   const slides = [...track.children];
   const dotBtns = [...dots.children];

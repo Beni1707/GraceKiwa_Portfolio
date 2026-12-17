@@ -21,6 +21,7 @@ import { createArcCarousel, LEVELS_FULL, LEVELS_COMPACT } from './arcCarousel.js
 import { clamp, lerp, ss, range, easeInOut, isMobile, isFinePointer } from './utils.js';
 import manifest from '../data/frames-manifest.json';
 import heroData from '../data/hero.json';
+import { loc } from './i18n.js';
 
 /* ── Position de l'objectif dans la vidéo (relevée sur les frames, coordonnées 0→1) ──
  * yaw : orientation de l'objectif (° ; 0 = face à nous, négatif = vers la gauche) */
@@ -75,7 +76,7 @@ export function initHero({ reduced }) {
   const srcW = seq.variant === 'mobile' ? manifest.mobileWidth || 720 : 1280;
   const alpha = !!manifest.alpha;
 
-  const wheel = createArcCarousel(arc, heroData.cards);
+  const wheel = createArcCarousel(arc, heroData.cards.map((c) => ({ ...c, alt: loc(c, 'alt') })));
 
   const revealName = () => section.classList.add('is-revealed');
 

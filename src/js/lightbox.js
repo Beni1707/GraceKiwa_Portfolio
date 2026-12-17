@@ -3,6 +3,7 @@
  * Navigation : flèches du clavier, boutons, balayage (swipe) sur mobile.
  */
 import { getLenis } from './smooth.js';
+import { t } from './i18n.js';
 
 const dlg = () => document.querySelector('.lightbox');
 let photos = [];
@@ -65,7 +66,7 @@ export function openLightbox(list, start, title, from) {
   photos = list;
   opener = from;
   const d = dlg();
-  d.setAttribute('aria-label', `Visionneuse : ${title}`);
+  d.setAttribute('aria-label', t('lightbox.label', { titre: title }));
   // une seule photo : ni flèches, ni compteur
   const single = list.length < 2;
   d.classList.toggle('is-single', single);

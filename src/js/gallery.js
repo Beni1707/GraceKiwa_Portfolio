@@ -23,8 +23,16 @@ import { ScrollTrigger, getLenis } from './smooth.js';
 import { openLightbox } from './lightbox.js';
 import { esc, reveal } from './utils.js';
 import data from '../data/albums.json';
+import { t, loc } from './i18n.js';
 
-const ALBUMS = data.albums;
+// données dans la langue de la page (champs « …En » en anglais)
+const ALBUMS = data.albums.map((a) => ({
+  ...a,
+  titre: loc(a, 'titre'),
+  evenements: loc(a, 'evenements'),
+  noteUnique: loc(a, 'noteUnique'),
+  photos: a.photos.map((p) => ({ ...p, alt: loc(p, 'alt'), legende: loc(p, 'legende') })),
+}));
 const PLACEHOLDERS = 6;            // emplacements affichés tant qu'un album est vide
 const CAMERA = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="13" width="38" height="27" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 13l3-5h8l3 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="26.5" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="36" cy="19" r="1.4" fill="currentColor"/></svg>';
 /* tailles affichées, pour que le navigateur choisisse la bonne version (480 / 1200 / 2400) */
@@ -33,10 +41,10 @@ const SIZES_CARD = '(min-width: 700px) min(33vw, 420px), 100vw';
 
 const countLabel = (a) => {
   const n = a.photos.length;
-  return n ? `${n} photo${n > 1 ? 's' : ''}` : 'Photos à venir';
+  return n ? t(n > 1 ? 'gallery.photos.many' : 'gallery.photos.one', { n }) : t('gallery.empty');
 };
 const coverOf = (a) => a.photos.find((p) => p.cle === a.couverture) || a.photos[0] || null;
-const placeholder = (label = 'Photos à venir') => `<span class="ph-tile">${CAMERA}<span>${label}</span></span>`;
+const placeholder = (label = t('gallery.empty')) => `<span class="ph-tile">${CAMERA}<span>${label}</span></span>`;
 
 /** Fond de prévisualisation : mini-image floutée + couleur dominante, effacé au chargement. */
 const preview = (p) => (p?.apercu ? ` style="--apercu:url('${p.apercu}');--couleur:${esc(p.couleur || '#151817')}"` : '');
@@ -56,15 +64,15 @@ function albumCard(a) {
   const fan = behind.map((p, i) => `<span class="album-fan album-fan--${i + 1}" aria-hidden="true">${img(p, { alt: '', sizes: SIZES_CARD })}</span>`).join('');
   return `
     <li class="album-item">
-      <a class="album-card${behind.length ? '' : ' no-fan'}" href="#album-${a.id}" data-album="${a.id}" aria-label="Voir l'album ${esc(a.titre)} (${countLabel(a)})">
+      <a class="album-card${behind.length ? '' : ' no-fan'}" href="#album-${a.id}" data-album="${a.id}" aria-label="${esc(t('gallery.openAria', { titre: a.titre, n: countLabel(a) }))}">
         <span class="album-stack">
           ${fan}
-          <span class="album-cover is-preview" data-cover="${a.id}"${preview(cover)}>${img(cover, { alt: `Couverture de l'album ${a.titre}`, focus: a.pointFocalCouverture, sizes: SIZES_CARD, cls: 'album-cover-img' })}</span>
+          <span class="album-cover is-preview" data-cover="${a.id}"${preview(cover)}>${img(cover, { alt: t('gallery.cover', { titre: a.titre }), focus: a.pointFocalCouverture, sizes: SIZES_CARD, cls: 'album-cover-img' })}</span>
         </span>
         <span class="album-info">
           <span class="album-title">${esc(a.titre)}</span>
           <span class="album-count">${countLabel(a)}</span>
-          <span class="album-cta">Voir l'album</span>
+          <span class="album-cta">${t('gallery.open')}</span>
         </span>
       </a>
     </li>`;
@@ -75,7 +83,7 @@ function photosOf(a) {
   // album encore vide : emplacements neutres, clairement signalés
   return Array.from({ length: PLACEHOLDERS }, (_, i) => ({
     src: `albums/a-venir-${i % 3 === 0 ? 'paysage' : 'portrait'}.svg`,
-    alt: `Photo à venir (${i + 1} sur ${PLACEHOLDERS})`,
+    alt: t('gallery.placeholder', { i: i + 1, n: PLACEHOLDERS }),
     placeholder: true,
   }));
 }
@@ -87,7 +95,7 @@ function albumBody(a) {
     const p = a.photos[0];
     return `
       <figure class="album-single" style="--ratio:${(p.width / p.height).toFixed(3)}">
-        <button type="button" class="album-photo album-single-photo is-preview" data-index="0" data-cover="${a.id}" aria-label="Agrandir : ${esc(p.alt)}"
+        <button type="button" class="album-photo album-single-photo is-preview" data-index="0" data-cover="${a.id}" aria-label="${esc(t('gallery.enlarge', { alt: p.alt }))}"
           style="aspect-ratio:${p.width} / ${p.height};--apercu:url('${p.apercu || ''}');--couleur:${esc(p.couleur || '#151817')}">
           ${img(p, { sizes: '(min-width: 800px) 720px, 92vw', lazy: false })}
         </button>
@@ -99,7 +107,7 @@ function albumBody(a) {
     <ul class="album-grid${a.photos.length ? '' : ' is-empty'}">
       ${list.map((p, i) => `
         <li class="album-shot">
-          <button type="button" class="album-photo is-preview" data-index="${i}" aria-label="Agrandir : ${esc(p.alt)}"${preview(p)}>
+          <button type="button" class="album-photo is-preview" data-index="${i}" aria-label="${esc(t('gallery.enlarge', { alt: p.alt }))}"${preview(p)}>
             ${p.placeholder ? placeholder() : img(p)}
           </button>
         </li>`).join('')}
@@ -112,11 +120,11 @@ function albumView(a) {
   return `
     <div class="album-view${a.photos.length === 1 ? ' is-single' : ''}" data-view="${a.id}">
       <div class="album-top">
-        <button type="button" class="nav-btn album-back"><span aria-hidden="true">←</span>&nbsp;Retour à la galerie</button>
+        <button type="button" class="nav-btn album-back"><span aria-hidden="true">←</span>&nbsp;${t('gallery.back')}</button>
       </div>
       <header class="album-head">
         ${a.photos.length === 1 ? '' /* photo unique : c'est elle, en grand, qui tient lieu de couverture */
-          : `<div class="album-head-cover is-preview" data-cover="${a.id}"${preview(cover)}>${img(cover, { alt: `Couverture de l'album ${a.titre}`, focus: a.pointFocalCouverture, sizes: '(min-width: 700px) 55vw, 100vw', lazy: false })}</div>`}
+          : `<div class="album-head-cover is-preview" data-cover="${a.id}"${preview(cover)}>${img(cover, { alt: t('gallery.cover', { titre: a.titre }), focus: a.pointFocalCouverture, sizes: '(min-width: 700px) 55vw, 100vw', lazy: false })}</div>`}
         <div class="album-head-text">
           <h3 id="album-title" tabindex="-1">${esc(a.titre)}</h3>
           <p class="album-head-count">${countLabel(a)}</p>
@@ -124,8 +132,8 @@ function albumView(a) {
         </div>
       </header>
       ${albumBody(a)}
-      <nav class="album-others" aria-label="Autres albums">
-        <p class="album-others-title">Continuer avec</p>
+      <nav class="album-others" aria-label="${t('gallery.others')}">
+        <p class="album-others-title">${t('gallery.continue')}</p>
         <ul>${others.map((o) => `
           <li><a class="album-other" href="#album-${o.id}" data-album="${o.id}">
             <span class="album-other-cover is-preview"${preview(coverOf(o))}>${img(coverOf(o), { alt: '', focus: o.pointFocalCouverture, sizes: '76px' })}</span>
