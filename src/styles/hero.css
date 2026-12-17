@@ -1,0 +1,242 @@
+/* ───────── Section 1 : Accueil ───────── */
+/*
+ * Longueur du scroll épinglé, en segments (unités de svh), lus aussi par hero.js :
+ *   A nom · B accroche · C passage au carrousel · step × cartes · E sortie
+ * La hauteur est réservée dès le premier rendu (pas de décalage de mise en page).
+ */
+.hero-track {
+  --seg-a: 75; --seg-b: 75; --seg-c: 105; --seg-step: 55; --seg-e: 60; --cards: 5;
+  position: relative;
+  height: calc((100 + var(--seg-a) + var(--seg-b) + var(--seg-c) + var(--seg-step) * var(--cards) + var(--seg-e)) * 1vh);
+  height: calc((100 + var(--seg-a) + var(--seg-b) + var(--seg-c) + var(--seg-step) * var(--cards) + var(--seg-e)) * 1svh);
+}
+/* composition verticale (même condition que hero.js) : segments un peu plus courts */
+@media (max-width: 599px), (max-aspect-ratio: 699/1000) {
+  .hero-track { --seg-a: 65; --seg-b: 65; --seg-c: 60; --seg-step: 45; --seg-e: 50; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-track { height: auto; }
+}
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.hero-stage { position: absolute; inset: 0; }
+
+/* Plans : 1 halo · 2 nom · roue · faisceau · 3 appareil · 4 interface */
+.hero-halo { z-index: 0; }
+.hero-name { z-index: 1; }
+.hero-arc { z-index: 2; }
+.hero-beam { z-index: 3; }
+.hero-camera { z-index: 4; }
+.hero-lens-glow { z-index: 5; }
+.hero-kicker, .hero-pitch, .hero-hint { z-index: 6; }
+
+/* Plan 1 : halo doux qui suit l'appareil */
+.hero-halo {
+  position: absolute; left: -500px; top: -500px; width: 1000px; height: 1000px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(40, 54, 50, 0.55), rgba(63, 178, 127, 0.05) 55%, transparent);
+  will-change: transform, opacity;
+}
+
+/* Plan 3 : l'appareil (canvas transparent, plus grand que l'écran pour pouvoir glisser) */
+.hero-camera {
+  position: absolute; inset: -20% -45%;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.hero-canvas { display: block; width: 100%; height: 100%; }
+
+/* ── Plan 2 : le nom ── */
+.hero-name {
+  position: absolute; inset: 0; margin: 0;
+  font: 800 calc(clamp(72px, 11.5vw, 200px) * var(--name-fit, 1))/0.95 'Plus Jakarta Sans', var(--sans);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  pointer-events: none;
+}
+.hero-word { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform, opacity, filter; }
+/* Entrée juste après l'intro du logo : chaque mot naît de derrière l'appareil */
+.hero-word-in {
+  display: block;
+  opacity: 0;
+  transform: translate3d(var(--from-x, 0), var(--from-y, 0), 0);
+  transition: transform 0.9s var(--out), opacity 0.5s var(--out);
+}
+.hero-word--k .hero-word-in { transition-delay: 0.1s; }
+.hero.is-revealed .hero-word-in { opacity: 1; transform: none; }
+
+/* ── Plan 4 : interface ── */
+.hero-kicker {
+  position: absolute; left: 0; right: 0; top: 0; margin: 0;
+  text-align: center;
+  font: 600 clamp(14px, 1.15vw, 17px)/1.2 'Plus Jakarta Sans', var(--sans);
+  letter-spacing: 0.06em;
+  color: var(--em);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.hero-kicker-in { display: inline-block; opacity: 0; transition: opacity 0.8s var(--out) 0.75s; }
+.hero.is-revealed .hero-kicker-in { opacity: 1; }
+
+.hero-pitch {
+  position: absolute; left: 50%; top: 0;
+  width: min(92vw, 780px); margin-left: calc(min(92vw, 780px) / -2);
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+  text-align: center;
+  opacity: 0; visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+.hero-pitch { transform-origin: 50% 50%; }
+/* Pendant le carrousel (disposition en ligne) : l'accroche et le bouton se rangent dans la
+   colonne de gauche, alignés à gauche, avec un fin filet émeraude (voir renderDock). */
+.hero-pitch.is-docked {
+  left: var(--dock-x); width: var(--dock-w); margin-left: 0;
+  align-items: flex-start; text-align: left; gap: 22px;
+}
+.hero-pitch.is-docked .hero-tagline { font-size: var(--dock-f); text-wrap: pretty; }
+.hero-pitch::before {
+  content: ''; position: absolute; left: -22px; top: 0.4em; width: 1px; height: 60px;
+  background: var(--em); opacity: var(--dock-line, 0);
+}
+.hero-pitch:not(.is-docked)::before { display: none; }
+.hero-tagline {
+  margin: 0;
+  font: 700 clamp(22px, 2.4vw, 34px)/1.22 'Plus Jakarta Sans', var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.7);
+}
+
+.hero-hint {
+  position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 10px;
+  color: var(--mute); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+  pointer-events: none;
+}
+.hero-hint i { width: 1px; height: 30px; background: linear-gradient(var(--em), transparent); animation: hint 2.2s var(--out) infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ── Faisceau de l'objectif : cône doux vers la carte principale ── */
+.hero-beam {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  transform-origin: 0 0;
+  opacity: 0; pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+.hero-beam-cone {
+  position: absolute; left: 0;
+  width: var(--beam-len, 600px); height: calc(var(--beam-len, 600px) * 0.62);
+  top: calc(var(--beam-len, 600px) * -0.31);
+  background: conic-gradient(from 0deg at 0% 50%,
+    transparent 70deg,
+    rgba(63, 178, 127, 0.07) 78deg,
+    rgba(242, 240, 234, 0.13) 85deg,
+    rgba(242, 240, 234, 0.24) 90deg,
+    rgba(242, 240, 234, 0.13) 95deg,
+    rgba(63, 178, 127, 0.07) 102deg,
+    transparent 110deg);
+  -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent);
+  mask-image: linear-gradient(90deg, #000 55%, transparent);
+}
+.hero-lens-glow {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  opacity: 0; pointer-events: none; mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+.hero-lens-glow::before {
+  content: ''; position: absolute; left: -80px; top: -80px; width: 160px; height: 160px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 240, 234, 0.3), rgba(63, 178, 127, 0.1) 35%, transparent 70%);
+}
+
+/* ── Roue de photos en arc ── */
+.hero-arc {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  margin: 0; padding: 0; list-style: none;
+  opacity: 0; visibility: hidden;
+  will-change: transform, opacity;
+}
+.arc-card {
+  position: absolute;
+  will-change: transform, opacity;
+  transform-origin: 50% 50%;
+}
+.arc-card-inner {
+  position: relative; width: 100%; height: 100%; margin: 0;
+  overflow: hidden; border-radius: 16px;
+  background: #151817;
+  box-shadow: 0 0 0 1px rgba(242, 240, 234, 0.15), 0 30px 70px rgba(0, 0, 0, 0.6);
+}
+.arc-card img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover;          /* jamais déformée */
+  will-change: filter;
+}
+/* reflet de lumière qui glisse sur la carte quand elle entre dans le faisceau */
+.arc-card-sheen {
+  position: absolute; inset: -40% -10%;
+  background: linear-gradient(170deg, transparent 38%, rgba(242, 240, 234, 0.22) 50%, transparent 62%);
+  mix-blend-mode: screen;
+  opacity: 0; pointer-events: none;
+}
+
+/* ───────── Composition verticale (téléphone, tablette portrait, pliable fermé) ───────── */
+@media (max-width: 599px), (max-aspect-ratio: 699/1000) {
+  .hero-name { font-size: calc(clamp(64px, 22vw, 140px) * var(--name-fit, 1)); }
+  .hero-pitch { width: calc(100vw - 48px); margin-left: calc(-50vw + 24px); }
+  .hero-pitch .btn-cta { align-self: stretch; }   /* pleine largeur, marge de 24 px */
+  .hero-tagline { font-size: clamp(21px, 5.6vw, 30px); }
+}
+/* tablette paysage, petit portable, pliable ouvert : disposition ordinateur resserrée */
+@media (min-width: 600px) and (max-width: 1279px) and (min-aspect-ratio: 700/1000) {
+  .hero-name { font-size: calc(clamp(56px, 11vw, 160px) * var(--name-fit, 1)); }
+}
+
+/* ───────── Mode « moins d'animations » : composition fixe, cartes en colonne ───────── */
+/* Le nom et l'appareil partagent la même cellule de grille : l'appareil reste devant le nom. */
+.hero.is-static { height: auto; overflow: visible; }
+.hero.is-static .hero-stage {
+  --cam-h: min(44vh, 420px);
+  position: relative; inset: auto;
+  display: grid; justify-items: center; row-gap: 14px;
+  grid-template-areas: 'kicker' 'scene' 'pitch' 'arc';
+  padding: calc(100px + env(safe-area-inset-top)) var(--pad-x) 24px;
+}
+.hero.is-static .hero-kicker { position: relative; top: auto; grid-area: kicker; }
+.hero.is-static .hero-kicker-in { opacity: 1; transition: none; }
+.hero.is-static .hero-name {
+  position: relative; inset: auto; grid-area: scene; align-self: center;
+  display: flex; justify-content: center; gap: calc(var(--cam-h) * 1.05);
+  font-size: clamp(56px, 10vw, 170px);
+}
+.hero.is-static .hero-word { position: relative; left: auto; top: auto; }
+.hero.is-static .hero-word-in { opacity: 1; transform: none; transition: none; }
+.hero.is-static .hero-camera {
+  position: relative; inset: auto; grid-area: scene; align-self: center;
+  width: min(92vw, 820px); height: var(--cam-h);
+}
+.hero.is-static .hero-pitch { position: relative; left: auto; top: auto; margin: 6px 0 0; grid-area: pitch; opacity: 1; visibility: visible; }
+.hero.is-static .hero-halo,
+.hero.is-static .hero-beam,
+.hero.is-static .hero-lens-glow,
+.hero.is-static .hero-hint { display: none; }
+.hero.is-static .hero-arc {
+  position: relative; grid-area: arc; width: 100%; height: auto;
+  opacity: 1; visibility: visible;
+  display: flex; justify-content: center; gap: clamp(12px, 1.6vw, 22px);
+  padding-top: 56px;
+}
+.hero.is-static .arc-card { position: relative; width: clamp(150px, 16vw, 230px); aspect-ratio: 4 / 5; }
+@media (max-width: 599px), (max-aspect-ratio: 699/1000) {
+  .hero.is-static .hero-stage { --cam-h: 32vh; padding-top: calc(88px + env(safe-area-inset-top)); }
+  .hero.is-static .hero-name { flex-direction: column; align-items: center; gap: calc(var(--cam-h) * 0.7); font-size: clamp(64px, 22vw, 140px); }
+  .hero.is-static .hero-pitch { width: calc(100vw - 48px); margin-left: 0; }
+  .hero.is-static .hero-arc { flex-direction: column; align-items: center; }
+  .hero.is-static .arc-card { width: min(78vw, 340px); }
+}

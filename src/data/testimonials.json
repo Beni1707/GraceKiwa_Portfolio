@@ -1,0 +1,33 @@
+{
+  "_aide": "Un objet par témoignage, publié avec l'accord du client. messageOriginal = texte exact, fautes comprises (affiché dans la bulle) ; citation = texte corrigé ; album = identifiant d'album de data/albums.json (lien « Voir l'album »).",
+  "items": [
+    {
+      "nom": "Nehemi Noti",
+      "initiales": "NN",
+      "evenement": "Collation de grade",
+      "album": "collation",
+      "heure": "06:26",
+      "messageOriginal": "J'ai vraiment aimé les photos ta respecter mon teint elle sont très belle Surtout ta fais de ce jour un souvenir mémorable\n\nMerci énormément je le garde jalousement 🙏❤️",
+      "citation": "J'ai vraiment aimé les photos : tu as respecté mon teint, elles sont très belles. Surtout, tu as fait de ce jour un souvenir mémorable. Merci énormément, je les garde jalousement."
+    },
+    {
+      "nom": "Carmelia",
+      "initiales": "C",
+      "evenement": "Séance shooting en studio",
+      "album": "shooting",
+      "heure": "15:52",
+      "messageOriginal": "Ce sont des très belle carte surtout que tu as respecté le couleur et autre\n\nJe vraiment aimé et je reste votre client fidèle\n\nMerci énormément monsieur 😍",
+      "citation": "Ce sont de très belles cartes, surtout que tu as respecté les couleurs et tout le reste. J'ai vraiment aimé, et je reste votre cliente fidèle. Merci énormément, monsieur.",
+      "_todo": "TODO Grace : confirmer « cliente » (accord féminin supposé pour Carmelia ; elle a écrit « client fidèle »)."
+    },
+    {
+      "nom": "Blessing",
+      "initiales": "B",
+      "evenement": "Collation de grade",
+      "album": "collation",
+      "heure": "22:59",
+      "messageOriginal": "Ce sont des belles photos que j'aime et que je gardes jalousement c'est clair propre et beau",
+      "citation": "Ce sont de belles photos que j'aime et que je garde jalousement. C'est clair, propre et beau."
+    }
+  ]
+}

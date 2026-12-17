@@ -1,0 +1,10 @@
+{
+  "_aide": "Remplace chaque valeur vide par la vraie coordonnée. Une valeur vide affiche « À fournir » et le lien est désactivé.",
+  "email": "",
+  "phone": "",
+  "phoneDisplay": "",
+  "linkedin": "",
+  "instagram": "",
+  "instagramHandle": "",
+  "siteUrl": ""
+}

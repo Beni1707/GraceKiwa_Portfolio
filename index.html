@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <!-- Politique de sécurité : seules les sources réellement utilisées (le site, Google Fonts).
+       style-src 'unsafe-inline' : nécessaire aux attributs style posés par le JS (positions, points focaux).
+       L'empreinte du script en ligne est calculée au build (vite.config.js). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' __INLINE_SCRIPT_HASHES__; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Grace Kiwa · Photographe</title>
+  <meta name="description" content="Grace Kiwa, photographe à Kinshasa (RD Congo) : mariages, collations de grade, séances shooting et événements. Plus de 65 événements couverts.">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://beni1707.github.io/grace-kiwa-portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Grace Kiwa · Photographe">
+  <meta property="og:description" content="Derrière ma caméra, pour faire de vos événements des souvenirs mémorables.">
+  <meta property="og:url" content="https://beni1707.github.io/grace-kiwa-portfolio/">
+  <meta property="og:site_name" content="Grace Kiwa · Photographe">
+  <meta property="og:image" content="https://beni1707.github.io/grace-kiwa-portfolio/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Trois photographies de Grace Kiwa : une mariée, une diplômée, un portrait en studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://beni1707.github.io/grace-kiwa-portfolio/img/og-image.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Italiana&family=Jost:wght@300;400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Premières frames de l'appareil : préchargées pour un premier rendu immédiat -->
+  <link rel="preload" as="image" href="camera/desktop/frame_001.webp" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="camera/mobile/frame_001.webp" media="(max-width: 767px)" fetchpriority="high">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Grace Kiwa",
+    "jobTitle": "Photographe",
+    "gender": "https://schema.org/Male",
+    "description": "Photographe d'événements à Kinshasa, étudiant en art audiovisuel. Plus de 65 événements couverts.",
+    "affiliation": { "@type": "EducationalOrganization", "name": "Académie des Beaux-Arts (ABA)", "address": "Kinshasa, RD Congo" },
+    "url": "https://beni1707.github.io/grace-kiwa-portfolio/",
+    "image": "https://beni1707.github.io/grace-kiwa-portfolio/img/og-image.jpg",
+    "address": { "@type": "PostalAddress", "addressLocality": "Kinshasa", "addressCountry": "CD" },
+    "homeLocation": { "@type": "Place", "name": "Kinshasa, RD Congo" },
+    "knowsAbout": ["Photographie de mariage", "Photographie d'événements", "Portrait en studio"],
+    "worksFor": { "@type": "Organization", "name": "JustForYou" },
+    "sameAs": []
+  }
+  </script>
+  <!-- Masque l'en-tête avant l'intro (évite un flash). Retiré par intro.js. -->
+  <script>try{if(!sessionStorage.getItem('gk-intro-played')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending')}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#a-propos">Aller au contenu</a>
+
+  <!-- ───────── En-tête (logo de la maquette) ───────── -->
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Grace Kiwa Photography, retour en haut">
+      <svg class="brand-mark" id="mini" viewBox="-195 -220 390 390" aria-hidden="true"></svg>
+      <svg class="brand-word" id="brand-word" viewBox="-138 -31 276 68" aria-hidden="true"></svg>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <ul class="nav-list">
+        <li><a class="nav-btn" href="#accueil" data-spy="accueil">Accueil</a></li>
+        <li><a class="nav-btn" href="#a-propos" data-spy="a-propos">À propos</a></li>
+        <li><a class="nav-btn" href="#galerie" data-spy="galerie">Galerie</a></li>
+        <li><a class="nav-btn" href="#temoignages" data-spy="temoignages">Témoignages</a></li>
+        <li><a class="nav-btn" href="#contact" data-spy="contact">Contact</a></li>
+        <li><a class="nav-btn nav-btn--cta" href="reserver.html">Réserver maintenant</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Ouvrir le menu">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <!-- Menu en demi-page (sous 1024 px) : rempli par nav.js à partir du menu ci-dessus -->
+  <div class="menu-backdrop" hidden></div>
+  <div class="menu-panel" id="menu-panel" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="menu-panel-head">
+      <a class="brand brand--panel" href="#accueil" aria-label="Grace Kiwa Photography, retour en haut">
+        <svg class="brand-mark" id="panel-mark" viewBox="-195 -220 390 390" aria-hidden="true"></svg>
+        <svg class="brand-word" id="panel-word" viewBox="-138 -31 276 68" aria-hidden="true"></svg>
+      </a>
+    </div>
+    <ul class="menu-links"></ul>
+    <ul class="menu-social" aria-label="Me contacter"></ul>
+  </div>
+
+  <main>
+    <!-- ───────── Section 1 : Accueil (épinglée) ───────── -->
+    <div class="hero-track">
+    <section id="accueil" class="hero" aria-label="Accueil">
+      <div class="hero-stage">
+        <!-- Plan 1 : halo lumineux derrière l'appareil -->
+        <div class="hero-halo" aria-hidden="true"></div>
+        <!-- Plan 2 : le nom, qui passe derrière l'appareil -->
+        <h1 class="hero-name">
+          <span class="hero-word hero-word--g"><span class="hero-word-in">Grace</span></span>
+          <span class="hero-word hero-word--k"><span class="hero-word-in">Kiwa</span></span>
+        </h1>
+        <!-- Roue de photos en arc (remplace les bulles) -->
+        <ul class="hero-arc" aria-label="Photographies de Grace Kiwa"></ul>
+        <div class="hero-beam" aria-hidden="true"><div class="hero-beam-cone"></div></div>
+        <!-- Plan 3 : l'appareil photo détouré, devant le nom -->
+        <div class="hero-camera">
+          <canvas class="hero-canvas" role="img" aria-label="Appareil photo hybride qui pivote au fil du défilement"></canvas>
+        </div>
+        <div class="hero-lens-glow" aria-hidden="true"></div>
+        <!-- Plan 4 : interface, toujours lisible -->
+        <p class="hero-kicker"><span class="hero-kicker-in">Photographe</span></p>
+        <div class="hero-pitch">
+          <p class="hero-tagline">Derrière ma caméra, pour faire de vos événements des souvenirs mémorables.</p>
+          <a class="btn-cta" href="reserver.html">Réserver maintenant</a>
+        </div>
+        <div class="hero-hint" aria-hidden="true"><span>Défiler</span><i></i></div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ───────── Section 2 : À propos, en chiffres ───────── -->
+    <section id="a-propos" class="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <p class="eyebrow">À propos</p>
+        <h2 id="about-title">En <em>quelques</em> chiffres</h2>
+      </div>
+      <div class="about-grid">
+        <article class="card stat">
+          <p class="stat-value"><span class="counter" data-target="65">65</span><span class="plus">+</span></p>
+          <p class="stat-label">Plus de 65 événements couverts, avec pour but de capturer les vraies émotions.</p>
+        </article>
+        <article class="card stat">
+          <p class="stat-value"><span class="counter" data-target="5">5</span><span class="plus">+</span><span class="stat-unit">ans</span></p>
+          <p class="stat-label"><strong>5+ ans</strong> en tant que photographe à temps partiel chez <strong>JustForYou</strong>.</p>
+        </article>
+        <article class="card formation">
+          <div class="formation-art" aria-hidden="true">
+            <img src="img/livres-emeraude.svg" alt="" width="120" height="84" decoding="async">
+          </div>
+          <p class="stat-label"><strong>Étudiant</strong> en art audiovisuel à l'<span class="formation-school">Académie des Beaux-Arts (ABA)</span>&nbsp;— Kinshasa, RD&nbsp;Congo.</p>
+        </article>
+        <article class="card stack" aria-labelledby="stack-title">
+          <h3 id="stack-title">Stack maîtrisée</h3>
+          <div class="orbit" data-orbit>
+            <div class="orbit-ring" aria-hidden="true"></div>
+            <div class="orbit-center" aria-hidden="true"><svg viewBox="-195 -220 390 390" id="orbit-mark"></svg></div>
+            <ul class="orbit-items"></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── Section 3 : Galerie ───────── -->
+    <section id="galerie" class="gallery" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <p class="eyebrow">Galerie</p>
+        <h2 id="gallery-title">Trois <em>albums</em> à ouvrir</h2>
+      </div>
+      <div class="gallery-body"></div>
+    </section>
+
+    <!-- ───────── Section 4 : Témoignages ───────── -->
+    <section id="temoignages" class="testimonials" aria-labelledby="testi-title">
+      <div class="section-head">
+        <p class="eyebrow">Témoignages</p>
+        <h2 id="testi-title">Ils en <em>parlent</em></h2>
+      </div>
+      <div class="testi-wall">
+        <ul class="testi-track"></ul>
+        <!-- points de pagination : visibles seulement quand les cartes défilent (téléphone) -->
+        <div class="testi-dots" role="group" aria-label="Choisir un témoignage"></div>
+      </div>
+    </section>
+
+    <!-- ───────── Section 5 : Contact ───────── -->
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Racontons <em>votre</em> histoire</h2>
+      </div>
+      <ul class="contact-list"></ul>
+    </section>
+
+    <!-- ───────── Appel à l'action avant le pied de page ───────── -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <h2 id="cta-title">Un événement à <em>immortaliser</em>&nbsp;?</h2>
+      <p>Racontez-moi votre projet : je reviens vers vous rapidement.</p>
+      <a class="btn-cta" href="reserver.html">Réserver maintenant</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand--footer" href="#accueil" aria-label="Grace Kiwa Photography, retour en haut">
+      <svg class="brand-mark" id="footer-mark" viewBox="-195 -220 390 390" aria-hidden="true"></svg>
+      <svg class="brand-word" id="footer-word" viewBox="-138 -31 276 68" aria-hidden="true"></svg>
+    </a>
+    <p>© <span data-year></span> Grace Kiwa · Photographies © Grace Kiwa</p>
+  </footer>
+
+  <!-- Lightbox de la galerie -->
+  <dialog class="lightbox" aria-label="Visionneuse de photos">
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" alt="" width="1600" height="1067">
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-btn lightbox-close" aria-label="Fermer (Échap)">✕</button>
+    <button type="button" class="lightbox-btn lightbox-prev" aria-label="Photo précédente">←</button>
+    <button type="button" class="lightbox-btn lightbox-next" aria-label="Photo suivante">→</button>
+    <p class="lightbox-count" aria-live="polite"></p>
+  </dialog>
+
+  <!-- Intro (maquette) : jouée une fois par session -->
+  <div id="intro">
+    <div class="lock">
+      <svg id="mark" viewBox="-195 -220 390 390" aria-hidden="true"></svg>
+      <svg id="word" viewBox="-200 -58 400 100" aria-hidden="true"></svg>
+    </div>
+    <button id="skip" type="button" aria-label="Passer l'introduction">PASSER</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "_aide": "Cartes de la roue de l'accueil, dans l'ordre de la boucle (la première est la carte principale au départ). Cartes en portrait 4:5. focus = point focal (object-position : x% y%) ; zoom = agrandissement autour de ce point (1 = cadrage cover simple ; > 1 pour isoler un sujet dans un collage). Photos préparées avec scripts/optimize-photos.py.",
+  "cards": [
+    {
+      "name": "Accueil5",
+      "src": "accueil/accueil5-1600.webp",
+      "srcset": "accueil/accueil5-800.webp 800w, accueil/accueil5-1600.webp 1600w",
+      "width": 1600, "height": 2263,
+      "focus": "16% 16%", "zoom": 1.85,
+      "alt": "Couple de fiancés posant dans un parc, elle en robe ornée de fleurs, lui en costume vert d'eau"
+    },
+    {
+      "name": "Accueil1",
+      "src": "accueil/accueil1-1600.webp",
+      "srcset": "accueil/accueil1-800.webp 800w, accueil/accueil1-1600.webp 1600w",
+      "width": 1600, "height": 2416,
+      "focus": "55% 60%", "zoom": 1,
+      "alt": "Main de la mariée portant son alliance, son visage souriant flou en arrière-plan"
+    },
+    {
+      "name": "Accueil2",
+      "src": "accueil/accueil2-1600.webp",
+      "srcset": "accueil/accueil2-800.webp 800w, accueil/accueil2-1600.webp 1600w",
+      "width": 1600, "height": 1068,
+      "focus": "52% 40%", "zoom": 1,
+      "alt": "Jeune diplômé en toge et lunettes de soleil lors d'une cérémonie de remise des diplômes"
+    },
+    {
+      "name": "Accueil3",
+      "src": "accueil/accueil3-1440.webp",
+      "srcset": "accueil/accueil3-800.webp 800w, accueil/accueil3-1440.webp 1440w",
+      "width": 1440, "height": 753,
+      "focus": "51% 42%", "zoom": 1,
+      "alt": "Portrait studio d'une femme encadrée par un anneau lumineux"
+    },
+    {
+      "name": "Accueil4",
+      "src": "accueil/accueil4-1600.webp",
+      "srcset": "accueil/accueil4-800.webp 800w, accueil/accueil4-1600.webp 1600w",
+      "width": 1600, "height": 2263,
+      "focus": "28% 10%", "zoom": 1.85,
+      "alt": "Diplômée souriante en toge prenant un selfie au milieu de ses camarades"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+/* ───────── En-tête ───────── */
+.site-header {
+  position: fixed; inset: 0 0 auto; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(14px + env(safe-area-inset-top)) calc(var(--pad-x) + env(safe-area-inset-right)) 14px calc(var(--pad-x) + env(safe-area-inset-left));
+  background: linear-gradient(rgba(11, 13, 12, 0.94) 0%, rgba(11, 13, 12, 0.7) 60%, rgba(11, 13, 12, 0));
+  pointer-events: none;
+  transition: transform 0.6s var(--out);
+}
+/* masqué en descendant (après l'accueil), réaffiché en remontant */
+.site-header.is-hidden { transform: translateY(-110%); }
+.site-header > * { pointer-events: auto; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.brand-mark { width: 46px; height: 46px; overflow: visible; }
+.brand-word { width: 156px; height: auto; overflow: visible; }
+
+/* Menu : chaque lien est une « box » arrondie à liseré émeraude */
+.nav-list { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.nav-btn, .btn-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 8px 16px;
+  border: 1px solid var(--em); border-radius: 11px;
+  color: var(--ink); background: transparent;
+  font: 400 14px/1.2 var(--sans); letter-spacing: 0.03em; text-decoration: none; white-space: nowrap;
+  transition: background-color 0.25s, color 0.25s, transform 0.25s var(--out), box-shadow 0.25s;
+}
+.nav-btn:hover, .nav-btn:focus-visible { background: rgba(63, 178, 127, 0.15); }
+.nav-btn:focus-visible, .btn-cta:focus-visible, .nav-toggle:focus-visible {
+  outline: 2px solid var(--ink); outline-offset: 3px;
+}
+/* Section active (ScrollSpy) */
+.nav-btn.is-active, .nav-btn[aria-current='true'] { background: var(--em); color: var(--bg); }
+/* « Réserver maintenant » : le plus visible, fond émeraude plein */
+.nav-btn--cta, .btn-cta { background: var(--em); color: var(--bg); font-weight: 400; }
+.nav-btn--cta:hover, .nav-btn--cta:focus-visible { background: #52c591; }
+.btn-cta { min-height: 48px; padding: 12px 24px; font-size: 15px; letter-spacing: 0.04em; }
+.btn-cta:hover {
+  background: #52c591; transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(63, 178, 127, 0.28);
+}
+.btn-cta:active { transform: translateY(0); }
+
+/* ── Hamburger et panneau en demi-page (sous 1024 px) ── */
+.nav-toggle {
+  display: none; place-items: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid rgba(63, 178, 127, 0.6); border-radius: 11px;
+  background: rgba(11, 13, 12, 0.55); color: var(--ink); cursor: pointer;
+  position: relative; z-index: 2;
+}
+.nav-toggle-bars { position: relative; display: block; width: 20px; height: 14px; }
+.nav-toggle-bars i {
+  position: absolute; left: 0; width: 100%; height: 1.5px; border-radius: 2px; background: currentColor;
+  transition: transform 0.4s var(--out), opacity 0.25s;
+}
+.nav-toggle-bars i:nth-child(1) { top: 0; }
+.nav-toggle-bars i:nth-child(2) { top: 6.25px; }
+.nav-toggle-bars i:nth-child(3) { top: 12.5px; }
+/* les trois traits deviennent un X */
+.nav-toggle[aria-expanded='true'] .nav-toggle-bars i:nth-child(1) { transform: translateY(6.25px) rotate(45deg); }
+.nav-toggle[aria-expanded='true'] .nav-toggle-bars i:nth-child(2) { opacity: 0; transform: scaleX(0.3); }
+.nav-toggle[aria-expanded='true'] .nav-toggle-bars i:nth-child(3) { transform: translateY(-6.25px) rotate(-45deg); }
+
+.menu-backdrop {
+  position: fixed; inset: 0; z-index: 30;
+  background: rgba(5, 6, 6, 0.55);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity 0.45s var(--out);
+}
+.menu-backdrop.is-open { opacity: 1; }
+.menu-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 31;
+  width: clamp(280px, 50vw, 440px);
+  display: flex; flex-direction: column; gap: 26px;
+  padding: calc(20px + env(safe-area-inset-top)) calc(22px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) 24px;
+  background: #121514;
+  border-left: 1px solid rgba(63, 178, 127, 0.55);
+  box-shadow: -30px 0 80px rgba(0, 0, 0, 0.5);
+  overflow-y: auto; overscroll-behavior: contain;
+  transform: translate3d(100%, 0, 0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: pan-y;
+}
+.menu-panel.is-open { transform: none; }
+.menu-panel-head { min-height: 46px; display: flex; align-items: center; padding-right: 54px; }
+.brand--panel .brand-mark { width: 36px; height: 36px; }
+.brand--panel .brand-word { width: 124px; }
+.menu-links { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.menu-links .nav-btn { width: 100%; min-height: 52px; justify-content: flex-start; padding: 12px 18px; font-size: 16px; }
+.menu-links .nav-btn--cta { justify-content: center; margin-top: 8px; }
+/* les liens arrivent l'un après l'autre (50 ms) */
+.menu-links li { opacity: 0; transform: translate3d(18px, 0, 0); transition: opacity 0.4s var(--out), transform 0.5s var(--out); }
+.menu-panel.is-open .menu-links li { opacity: 1; transform: none; transition-delay: calc(120ms + var(--n) * 50ms); }
+.menu-social { display: flex; gap: 10px; margin: auto 0 0; padding: 0; list-style: none; }
+.menu-icon {
+  display: grid; place-items: center; width: 46px; height: 46px;
+  border: 1px solid rgba(242, 240, 234, 0.2); border-radius: 50%;
+  color: var(--ink); transition: color 0.25s, border-color 0.25s;
+}
+.menu-icon svg { width: 20px; height: 20px; }
+.menu-icon:hover, .menu-icon:focus-visible { color: var(--em); border-color: var(--em); }
+.menu-icon.is-disabled { opacity: 0.4; }
+/* fermé = absent de la page (sinon, hors écran à droite, il élargit la page sur mobile) */
+.menu-panel[hidden], .menu-backdrop[hidden] { display: none; }
+html.menu-open { overflow: hidden; }
+/* le bouton (devenu X) reste au-dessus du panneau, dans le même coin */
+html.menu-open .site-header { z-index: 32; background: transparent; transform: none; }
+html.menu-open .site-header > .brand { opacity: 0; pointer-events: none; }
+
+@media (max-width: 1023px) {
+  .site-nav { display: none; }
+  .nav-toggle { display: grid; }
+}
+@media (min-width: 1024px) {
+  .menu-panel, .menu-backdrop { display: none !important; }
+}
+@media (max-width: 640px) {
+  .brand-mark { width: 38px; height: 38px; }
+  .brand-word { width: 128px; }
+}
+
+

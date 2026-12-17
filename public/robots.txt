@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beni1707.github.io/grace-kiwa-portfolio/sitemap.xml

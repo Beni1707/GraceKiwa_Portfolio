@@ -1,0 +1,16 @@
+/* ───────── Variables : couleurs, polices, marges, courbes ───────── */
+:root {
+  color-scheme: dark;
+  --bg: #0b0d0c;
+  --ink: #f2f0ea;
+  --mute: #8d928f;
+  --em: #3fb27f;
+
+  --line: rgba(242, 240, 234, 0.09);
+  --card: rgba(242, 240, 234, 0.028);
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --sans: Jost, system-ui, sans-serif;
+  --display: Italiana, serif;
+  --pad-x: clamp(20px, 5vw, 72px);
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+}

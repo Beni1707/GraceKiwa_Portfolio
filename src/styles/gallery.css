@@ -1,0 +1,193 @@
+/* ───────── Section 3 : Galerie en 3 albums ───────── */
+.gallery-body { transition: opacity 0.18s var(--out); }
+.gallery-body.is-fading { opacity: 0; }
+
+/* Emplacement neutre (album encore vide) */
+.ph-tile {
+  position: absolute; inset: 0;
+  display: grid; place-content: center; justify-items: center; gap: 12px;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 40%, rgba(63, 178, 127, 0.08), transparent 70%),
+    linear-gradient(160deg, #1a1f1d, #0d100f);
+  color: #a3a8a5; font-size: 14px; letter-spacing: 0.06em;
+}
+.ph-tile svg { width: 46px; height: 46px; color: var(--mute); }
+
+/* Vue galerie : 3 cartes d'album */
+.albums {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 44px);
+  margin: 0; padding: 0; list-style: none;
+}
+.album-card {
+  display: grid; gap: 22px; text-decoration: none; color: var(--ink);
+  border-radius: 20px; outline-offset: 6px;
+}
+.album-stack { position: relative; display: block; aspect-ratio: 4 / 5; }
+.album-cover, .album-fan {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(242, 240, 234, 0.12), 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.album-cover { z-index: 2; background: #151817; }
+.album-cover img, .album-fan img, .album-head-cover img, .album-other-cover img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.album-cover img { transition: transform 0.9s var(--out); }
+/* tirages derrière la couverture : ils s'écartent en éventail au survol */
+.album-fan { background: linear-gradient(160deg, #222826, #121514); transition: transform 0.7s var(--out); }
+.album-fan--1 { z-index: 1; transform: rotate(-2deg) scale(0.97); }
+.album-fan--2 { z-index: 0; transform: rotate(2.5deg) scale(0.95); }
+.album-card:hover .album-cover img, .album-card:focus-visible .album-cover img { transform: scale(1.05); }
+.album-card:hover .album-fan--1, .album-card:focus-visible .album-fan--1 { transform: translate(-9%, 2%) rotate(-8deg) scale(0.96); }
+.album-card:hover .album-fan--2, .album-card:focus-visible .album-fan--2 { transform: translate(9%, 3%) rotate(8deg) scale(0.94); }
+.album-info { display: grid; justify-items: start; gap: 6px; }
+.album-title { font: 300 clamp(28px, 2.8vw, 40px)/1.05 var(--serif); }
+.album-count { color: var(--mute); font-size: 14px; }
+.album-cta {
+  margin-top: 10px;
+  padding: 10px 16px; border: 1px solid var(--em); border-radius: 11px;
+  font-size: 14px; white-space: nowrap;
+  transition: background-color 0.25s, color 0.25s;
+}
+.album-card:hover .album-cta, .album-card:focus-visible .album-cta { background: var(--em); color: var(--bg); }
+
+/* Vue album */
+.album-top { margin-bottom: clamp(22px, 4vh, 40px); }
+.album-head {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end;
+  gap: clamp(20px, 4vw, 56px); margin-bottom: clamp(36px, 6vh, 64px);
+}
+.album-head-cover {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 18px;
+  box-shadow: 0 0 0 1px rgba(242, 240, 234, 0.12), 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+.album-view.is-single .album-head { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+.album-head-text h3 { font-size: clamp(44px, 6vw, 88px); outline: none; }
+.album-head-count { margin: 12px 0 0; color: var(--em); font-size: 15px; }
+.album-head-events { margin: 6px 0 0; color: var(--mute); font-size: 15px; }
+
+/* Grille de l'album : cellules 4:5 identiques, ordre de lecture identique à tous les formats.
+   6 pistes sur ordinateur (chaque photo en prend 2 → 3 colonnes), 4 sur tablette (→ 2),
+   1 sur téléphone. Une dernière rangée incomplète est centrée. */
+.album-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px; margin: 0; padding: 0; list-style: none;
+}
+.album-shot {
+  grid-column: span 2;
+  opacity: 0; transform: translate3d(0, 18px, 0);
+  transition: opacity 0.8s var(--out), transform 0.9s var(--out);
+}
+.album-shot.is-loaded { opacity: 1; transform: none; }
+/* dernière rangée incomplète (3 colonnes) : 1 photo → au centre ; 2 photos → centrées */
+.album-shot:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
+.album-shot:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
+.album-photo {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0;
+  border: 0; border-radius: 12px; overflow: hidden; background: #151817; cursor: zoom-in;
+}
+.album-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s var(--out), filter 0.4s, opacity 0.6s var(--out);
+}
+.album-photo:hover img { transform: scale(1.03); filter: brightness(1.06); }
+
+/* Aperçu pendant le chargement : mini-image floutée sur la couleur dominante */
+.is-preview { background-color: var(--couleur, #151817); }
+.is-preview::before {
+  content: ''; position: absolute; inset: -12px; z-index: 0;
+  background: var(--apercu, none) center / cover no-repeat;
+  filter: blur(14px); transform: scale(1.05);
+  transition: opacity 0.6s var(--out);
+}
+.is-preview > img { position: relative; z-index: 1; opacity: 0; }
+.album-photo.is-preview > img, .album-cover.is-preview > img, .album-head-cover.is-preview > img, .album-other-cover.is-preview > img { position: absolute; inset: 0; }
+.is-preview.is-loaded > img { opacity: 1; }
+.is-preview.is-loaded::before { opacity: 0; }
+.album-cover > img, .album-head-cover > img, .album-other-cover > img { transition: opacity 0.6s var(--out), transform 0.9s var(--out); }
+
+/* Album d'une seule photo : en grand, au format d'origine, avec sa légende */
+.album-single { display: grid; justify-items: center; gap: 14px; margin: 0 auto; width: min(720px, 92vw, 100%); }
+.album-single-photo { width: 100%; aspect-ratio: auto; border-radius: 14px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); }
+.album-single-photo img { object-fit: contain; }
+.album-single-caption { margin-top: 6px; font: italic 300 clamp(22px, 2.2vw, 30px)/1.3 var(--serif); text-align: center; }
+.album-single-note { margin: 0; color: var(--mute); font-size: 14px; }
+/* pas d'éventail quand aucune photo n'est derrière la couverture */
+.album-card.no-fan .album-fan { display: none; }
+
+/* liens vers les deux autres albums */
+.album-others { margin-top: clamp(56px, 9vh, 100px); padding-top: 32px; border-top: 1px solid var(--line); }
+.album-others-title { margin: 0 0 18px; color: var(--mute); font-size: 14px; }
+.album-others ul { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.album-other {
+  display: flex; align-items: center; gap: 18px; padding: 12px;
+  border: 1px solid var(--line); border-radius: 16px; color: var(--ink); text-decoration: none;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+.album-other:hover, .album-other:focus-visible { border-color: var(--em); background: rgba(63, 178, 127, 0.06); }
+.album-other-cover { position: relative; flex: none; width: 76px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 10px; }
+.album-other-cover .ph-tile { gap: 0; }
+.album-other-cover .ph-tile span { display: none; }
+.album-other-cover .ph-tile svg { width: 28px; height: 28px; }
+.album-other-text { display: grid; gap: 2px; }
+.album-other .album-title { font-size: 26px; }
+
+/* la couverture cliquée « s'agrandit » en en-tête (View Transitions API) */
+::view-transition-group(album-cover) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
+
+@media (max-width: 1023px) {
+  .albums { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  /* tablette et pliable ouvert : 2 colonnes */
+  .album-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .album-shot:last-child:nth-child(3n + 1), .album-shot:nth-last-child(2):nth-child(3n + 1) { grid-column: span 2; }
+  .album-shot:last-child:nth-child(2n + 1) { grid-column: 2 / span 2; }
+}
+@media (max-width: 599px) {
+  /* téléphone et pliable fermé : 1 colonne, pleine largeur */
+  .album-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .album-shot,
+  .album-shot:last-child:nth-child(n),
+  .album-shot:nth-last-child(2):nth-child(n) { grid-column: 1; }
+}
+@media (max-width: 699px) {
+  .albums { grid-template-columns: 1fr; gap: 44px; }
+  .album-stack { width: min(100%, 420px); }
+  .album-head { grid-template-columns: 1fr; }
+  .album-others ul { grid-template-columns: 1fr; }
+}
+.reduced-motion .album-shot { opacity: 1; transform: none; }
+
+/* Lightbox */
+.lightbox {
+  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: rgba(8, 10, 9, 0.97); color: var(--ink);
+  overflow: hidden; touch-action: pan-y;
+}
+.lightbox::backdrop { background: rgba(0, 0, 0, 0.6); }
+.lightbox[open] { display: grid; place-items: center; animation: lb-in 0.4s var(--out); }
+@keyframes lb-in { from { opacity: 0; } }
+.lightbox-figure { margin: 0; display: grid; justify-items: center; gap: 16px; padding: 64px 72px 56px; }
+.lightbox-img {
+  max-width: min(92vw, 1600px); max-height: 80vh; max-height: 80dvh;
+  width: auto; height: auto; object-fit: contain;
+  opacity: 0; transform: scale(0.985); transition: opacity 0.45s var(--out), transform 0.6s var(--out);
+}
+.lightbox-img.is-in { opacity: 1; transform: none; }
+.lightbox-caption { color: var(--mute); font-size: 14px; text-align: center; max-width: 60ch; }
+.lightbox.is-single .lightbox-count { display: none; }
+.lightbox-count { position: absolute; left: 24px; top: 18px; margin: 0; font-size: 13px; letter-spacing: 0.14em; color: var(--mute); }
+.lightbox-btn {
+  position: absolute; width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid var(--line); background: rgba(20, 23, 22, 0.7); color: var(--ink);
+  font-size: 18px; cursor: pointer; transition: border-color 0.3s, color 0.3s;
+}
+.lightbox-btn:hover { border-color: var(--em); color: var(--em); }
+.lightbox-close { right: 18px; top: 12px; }
+.lightbox-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 18px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 767px) {
+  .lightbox-figure { padding: 64px 12px 96px; }
+  .lightbox-prev, .lightbox-next { top: auto; bottom: 22px; transform: none; }
+}
+

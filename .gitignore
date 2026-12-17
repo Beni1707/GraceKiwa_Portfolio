@@ -1,0 +1,32 @@
+# Dépendances et build (dist/ est recréé à chaque « npm run build »)
+node_modules/
+dist/
+
+# Photos sources : lourdes, avec métadonnées (dates, appareil) — seules les versions
+# optimisées et sans métadonnées de public/ sont versionnées
+photos/originales/
+sequence-camera/
+
+# Notes de travail (restent sur le disque, ne sont pas publiées)
+# (les réglages locaux de l'outil de développement sont exclus dans .git/info/exclude)
+prompts/
+PROMPT_*.md
+TODO-CLIENT.md
+notes/
+*.notes.md
+Grace Kiwa intro.html
+
+# Secrets et fichiers locaux (le site n'en utilise aucun)
+.env
+.env.*
+*.local
+*.pem
+*.key
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

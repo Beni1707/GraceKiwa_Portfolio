@@ -1,0 +1,44 @@
+/* ───────── Section 5 : Contact ───────── */
+.contact-list {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  margin: 0; padding: 0; list-style: none;
+  border-top: 1px solid var(--line);
+}
+.contact-list li { border-bottom: 1px solid var(--line); }
+.contact-list li:nth-child(odd) { border-right: 1px solid var(--line); }
+.contact-link {
+  display: flex; align-items: center; gap: 20px;
+  padding: clamp(24px, 3vw, 38px) clamp(8px, 2vw, 28px);
+  text-decoration: none; color: var(--ink);
+  transition: background-color 0.4s;
+}
+.contact-link:not(.is-disabled):hover { background: rgba(242, 240, 234, 0.025); }
+.contact-icon {
+  flex: none; display: grid; place-items: center;
+  width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line);
+  transition: color 0.35s, border-color 0.35s;
+}
+.contact-icon svg { width: 22px; height: 22px; }
+.contact-link:not(.is-disabled):hover .contact-icon { color: var(--em); border-color: var(--em); }
+.contact-text { display: grid; gap: 2px; flex: 1; }
+.contact-label { font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--mute); }
+.contact-value { font: 300 clamp(20px, 2vw, 28px)/1.2 var(--serif); overflow-wrap: anywhere; }
+.contact-arrow { color: var(--mute); transition: transform 0.4s var(--out), color 0.4s; }
+.contact-link:not(.is-disabled):hover .contact-arrow { color: var(--em); transform: translate(3px, -3px); }
+.contact-link.is-disabled { cursor: not-allowed; }
+.contact-link.is-disabled .contact-arrow { opacity: 0.3; }
+
+@media (max-width: 767px) {
+  .contact-list { grid-template-columns: 1fr; }
+  .contact-list li:nth-child(odd) { border-right: 0; }
+}
+
+
+/* ───────── Appel à l'action avant le pied de page ───────── */
+main > section.cta-band {
+  display: grid; justify-items: center; gap: 18px;
+  padding-top: clamp(72px, 12vh, 140px); padding-bottom: clamp(80px, 13vh, 150px);
+  text-align: center;
+}
+.cta-band h2 { font-size: clamp(38px, 5vw, 72px); }
+.cta-band p { margin: 0 0 10px; max-width: 46ch; color: #b9bdb9; }

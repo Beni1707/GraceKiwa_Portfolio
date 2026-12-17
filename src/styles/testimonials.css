@@ -1,0 +1,92 @@
+/* ───────── Section 4 : Témoignages ───────── */
+/* Mur de messages : 2 × 2 (ordinateur), 2 colonnes (tablette), carrousel aimanté (téléphone) */
+/* 3 cartes : rangée décalée sur ordinateur (la carte du milieu descend un peu) */
+.testi-track {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start;
+  gap: clamp(24px, 3vw, 44px);
+  margin: 0; padding: 0; list-style: none;
+}
+.testi-track > :nth-child(2) { margin-top: clamp(0px, 4vw, 56px); }
+/* tablette : 2 colonnes, la 3e carte centrée dessous */
+@media (max-width: 1023px) {
+  .testi-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .testi-track > * { grid-column: span 2; }
+  .testi-track > :nth-child(2) { margin-top: 0; }
+  .testi-track > :nth-child(3) { grid-column: 2 / span 2; }
+}
+.testi-card {
+  display: grid; gap: 22px; align-content: start;
+  padding: clamp(18px, 2.2vw, 28px);
+  border: 1px solid var(--line); border-radius: 22px; background: var(--card);
+  rotate: var(--tilt, 0deg);
+  transition: rotate 0.6s var(--out), translate 0.6s var(--out), border-color 0.4s;
+}
+.testi-card:hover { rotate: 0deg; translate: 0 -6px; border-color: rgba(63, 178, 127, 0.35); }
+
+/* « capture » de conversation recréée en HTML/CSS (style générique, sans marque) */
+.chat {
+  overflow: hidden; border-radius: 16px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(63, 178, 127, 0.05), transparent 50%),
+    repeating-linear-gradient(135deg, rgba(242, 240, 234, 0.012) 0 2px, transparent 2px 9px),
+    #0e1312;
+  box-shadow: 0 0 0 1px rgba(242, 240, 234, 0.08), 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.chat-bar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; background: rgba(242, 240, 234, 0.04);
+  border-bottom: 1px solid rgba(242, 240, 234, 0.06);
+}
+.chat-avatar {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  background: #24403a; color: var(--ink); font-size: 14px; font-weight: 400; letter-spacing: 0.04em;
+}
+.chat-name { font-size: 15px; font-weight: 400; }
+.chat-body { padding: 18px 16px 22px; }
+.chat-bubble {
+  position: relative; max-width: 92%; margin: 0;
+  padding: 10px 12px 8px; border-radius: 0 12px 12px 12px;
+  background: #1f2c2a; color: var(--ink);
+  font: 400 15.5px/1.45 var(--sans);
+}
+/* petite pointe en haut à gauche */
+.chat-bubble::before {
+  content: ''; position: absolute; left: -7px; top: 0;
+  border-top: 9px solid #1f2c2a; border-left: 8px solid transparent;
+}
+.chat-text { white-space: pre-line; overflow-wrap: anywhere; }
+.chat-time { float: right; margin: 8px 0 -2px 14px; color: #8d928f; font-size: 12px; line-height: 1; }
+.chat-bubble::after { content: ''; display: block; clear: both; }
+
+.testi-quote { margin: 0; }
+.testi-quote p { margin: 0; font: italic 300 clamp(22px, 2vw, 28px)/1.35 var(--serif); }
+.testi-who { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; align-items: baseline; }
+.testi-name { font-weight: 400; font-size: 15px; letter-spacing: 0.02em; }
+.testi-event { color: var(--mute); font-size: 14px; }
+.testi-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin: -8px 0 0; font-size: 13px; }
+.testi-foot:empty { display: none; }
+.testi-source { color: var(--mute); }
+.testi-album { color: var(--em); text-underline-offset: 3px; }
+
+.testi-dots { display: none; gap: 4px; justify-content: center; margin-top: 18px; }
+.dot { width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: rgba(242, 240, 234, 0.25); transition: background 0.3s, transform 0.3s; }
+.dot[aria-current='true']::before { background: var(--em); transform: scale(1.25); }
+
+/* téléphone et pliable fermé : carrousel horizontal aimanté */
+@media (max-width: 699px) {
+  .testi-track {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%;
+    gap: 16px; padding: 10px 7% 12px; margin: 0 calc(var(--pad-x) * -1);
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .testi-track::-webkit-scrollbar { display: none; }
+  .testi-track > *, .testi-track > :nth-child(3) { grid-column: auto; }
+  .testi-card { scroll-snap-align: center; rotate: 0deg; }
+  .testi-dots { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testi-card { rotate: 0deg; }
+}
+
