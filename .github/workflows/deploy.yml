@@ -31,7 +31,7 @@ jobs:
       # GITHUB_ACTIONS est défini : vite.config.js utilise la base /GraceKiwa_Portfolio/
       - run: npm run build
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
